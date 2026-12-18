@@ -10,10 +10,10 @@ const htmlPath = path.join(root, 'index.html');
 const historyPath = path.join(__dirname, 'history.json');
 const HISTORY_DAYS = 14;
 const EXPECTED_TOPICS = {
-  'Origins of English Words': 2, 'Bollywood Theme': 2, 'Indian Sports': 2, 'Guess the Actor': 2,
-  'Guess the Brand': 2, 'Indian History': 2, 'Women of India': 2, 'F.R.I.E.N.D.S': 2,
-  'Guess the Sportsman': 2, 'Game of Thrones': 2, 'Indian Brands': 1, 'Guess the Singer': 2,
-  'Who is X': 1, 'Cars & Racing': 1
+  'Indian History': 2, 'Bollywood Trivia': 2, 'Guess the Brand': 2, 'Guess the Movie': 2,
+  'Indian Sports': 2, 'Hindi Music': 2, 'Indian Culture & Food': 2, 'Who is X': 2,
+  'Indian Mythology': 2, 'Women of India': 2, 'Indian Geography & Monuments': 2,
+  'Indian Science & Space': 2, 'Origins of English Words': 1
 };
 
 const STOPWORDS = new Set(['with', 'from', 'that', 'this', 'into', 'over', 'their', 'there']);

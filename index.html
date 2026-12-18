@@ -565,7 +565,7 @@
 
 <script>
 (function(){
-  var STORAGE_KEY = 'quiz-dashboard-state-v21';
+  var STORAGE_KEY = 'quiz-dashboard-state-v22';
   var DEFAULT_POINTS = [10,20,30,40,50];
   var MIN_TOPICS = 3, MAX_TOPICS = 6;
   var TEAM_LETTERS = ['a','b','c','d','e','f'];
@@ -576,206 +576,206 @@
   var ROUNDS = [
     {
       title: 'ROUND 1',
-      topics: ["Origins of English Words","Bollywood Theme","Indian Sports","Guess the Actor","Guess the Brand"],
+      topics: ["Indian History","Bollywood Trivia","Guess the Brand","Guess the Movie","Indian Sports"],
       questions: [
         [
-          { q:"Which English word for a dull brownish-yellow fabric, first adopted for uniforms by a British Indian Army unit in the 1840s, comes from an Urdu word that itself comes from the Persian word for 'dust'?", a:"Khaki", e:"The Persian word is 'khak' (dust). The Corps of Guides adopted dust-colored uniforms for better camouflage on the frontier." },
-          { q:"Which English word for a plain, coarse cotton cloth takes its name from an Indian port city on the Malabar coast from which the fabric was exported to Europe?", a:"Calico", e:"The port is Calicut (Kozhikode) in Kerala." },
-          { q:"Which English word for a broad sash worn around the waist, now associated with formal dinner wear, comes from a Hindi and Urdu word combining the Persian words for 'waist' and 'something that binds'?", a:"Cummerbund", e:"The Urdu word is 'kamarband' (kamar: waist, band: tie). British officers in India adopted it as a cooler alternative to a waistcoat." },
-          { q:"Which English word for a lightweight, puckered, striped fabric comes from a Persian phrase meaning 'milk and sugar,' describing the contrast between its smooth and bumpy stripes?", a:"Seersucker", e:"The Persian phrase 'shir o shakar' reached English via Hindi." },
-          { q:"Which English word for a spiced soup created for British diners in colonial India comes from a Tamil phrase meaning 'pepper water'?", a:"Mulligatawny", e:"The Tamil phrase is 'milagu-thanni.'" }
+          { q:"Which Maratha ruler took the title Chhatrapati at a lavish coronation at Raigad Fort in 1674?", a:"Shivaji Maharaj", e:"The ceremony was performed by the Brahmin scholar Gaga Bhatt, who declared him a Kshatriya." },
+          { q:"Which sepoy of the 34th Bengal Native Infantry attacked British officers at Barrackpore on 29 March 1857 and was hanged the following month?", a:"Mangal Pandey", e:"His act is often treated as the spark of the Revolt of 1857, though the main uprising began at Meerut in May." },
+          { q:"Which emperor's rock and pillar edicts puzzled scholars for centuries until James Prinsep deciphered the Brahmi script in the 1830s?", a:"Ashoka", e:"The edicts, written in Prakrit, speak of 'dhamma' and of remorse after the Kalinga War." },
+          { q:"Which king's navy crossed the Bay of Bengal in 1025 to raid the Srivijaya empire, and who founded a new capital to celebrate his conquest of the Ganges region?", a:"Rajendra Chola I", e:"The capital was Gangaikonda Cholapuram, in present-day Tamil Nadu." },
+          { q:"Which ruler defeated the Mughal emperor Humayun at Chausa and Kannauj, and issued silver coins called the rupiya during a short reign in Delhi?", a:"Sher Shah Suri", e:"He also rebuilt the great highway now known as the Grand Trunk Road." }
         ],
         [
-          { q:"Which 2007 film follows an eight-year-old whose struggles with reading are mistaken for laziness, until a new art teacher recognizes an undiagnosed learning difficulty?", a:"Taare Zameen Par", e:"It was Aamir Khan's directorial debut, and it brought dyslexia into mainstream conversation in India." },
-          { q:"Which 2013 comedy-drama follows a young woman from Delhi who, after her fiance calls off the wedding days before the ceremony, decides to take her honeymoon trip alone?", a:"Queen", e:"The journey takes her to Paris and Amsterdam, and the film won a National Award for its lead performance." },
-          { q:"Which 2012 film, set in 1970s Darjeeling and Kolkata, is built around a cheerful man who cannot hear or speak and the two very different women who love him?", a:"Barfi!", e:"It was India's official submission to the 85th Academy Awards." },
-          { q:"Which 2018 black-comedy thriller revolves around a pianist who claims to be blind and ends up entangled in a murder he witnessed?", a:"Andhadhun", e:"Directed by Sriram Raghavan, it won the National Award for Best Hindi Film." },
-          { q:"Which 1983 satire follows two struggling photographers who stumble onto evidence of corruption, and climaxes with a chaotic stage performance of a scene from an ancient epic?", a:"Jaane Bhi Do Yaaro", e:"Directed by Kundan Shah, it is a cult classic of Indian comedy, and the climax stages a scene from the Mahabharata." }
+          { q:"Which 1995 romance has been screened at Mumbai's Maratha Mandir theatre for decades since its release?", a:"Dilwale Dulhania Le Jayenge (DDLJ)", e:"It stars Shah Rukh Khan and Kajol and was Aditya Chopra's directorial debut." },
+          { q:"Which 1913 silent film by Dadasaheb Phalke is regarded as India's first full-length feature film?", a:"Raja Harishchandra", e:"Phalke is known as the father of Indian cinema, and the country's highest film honor is named after him." },
+          { q:"Which 1994 family drama featured a dog called Tuffy and became one of the highest-grossing Hindi films of its time?", a:"Hum Aapke Hain Koun", e:"It was directed by Sooraj Barjatya and starred Madhuri Dixit and Salman Khan." },
+          { q:"Which actor-director, nicknamed 'The Showman', founded R.K. Studios and starred in Awaara, a hit in the Soviet Union?", a:"Raj Kapoor", e:"R.K. Studios was set up in Chembur, Mumbai, in 1948." },
+          { q:"Which actress and Bombay Talkies co-founder became the first recipient of the Dadasaheb Phalke Award, in 1969?", a:"Devika Rani", e:"Known as the 'First Lady of Indian Cinema', she co-founded the studio with her husband, Himanshu Rai." }
         ],
         [
-          { q:"Which captain removed his shirt and swung it above his head on the Lord's balcony after his team chased down 326 in a 2002 one-day final?", a:"Sourav Ganguly", e:"India beat England by two wickets in the NatWest Series final on 13 July 2002." },
-          { q:"Which opening batsman became the first to score 10,000 Test runs, reaching the milestone against Pakistan at Ahmedabad in 1987?", a:"Sunil Gavaskar", e:"He retired with 10,122 Test runs and 34 centuries, which was then a world record." },
-          { q:"Which athlete, teased as a child about his weight, won India's first Olympic gold in athletics with a throw of 87.58 metres in Tokyo?", a:"Neeraj Chopra", e:"He was sent to a gym in Panipat at around age 11 and later took up the javelin." },
-          { q:"Which tennis player, whose father won an Olympic hockey bronze in 1972, won India's first individual Olympic medal in 44 years at Atlanta in 1996?", a:"Leander Paes", e:"His father, Vece Paes, played in the 1972 bronze-winning team. Leander later won 18 Grand Slam doubles and mixed titles." },
-          { q:"Which All England badminton champion, who reportedly turned down a lucrative soft-drink endorsement because he did not want to promote it to children, later became a renowned coach?", a:"Pullela Gopichand", e:"He won the All England title in 2001 and runs an academy in Hyderabad that has trained several Olympic medallists." }
+          { q:"Which brand's tagline is 'Utterly Butterly Delicious'?", a:"Amul", e:"It accompanies the brand's long-running topical hoardings featuring a girl in a polka-dotted dress, created in 1966." },
+          { q:"Which brand's tagline is 'Har Ghar Kuch Kehta Hai'?", a:"Asian Paints", e:"The line translates roughly to 'every home has something to say.'" },
+          { q:"Which brand's tagline is 'Hawa Badlegi'?", a:"Havells", e:"The line means 'the winds will change,' and was used for its fans and appliances." },
+          { q:"Which brand's tagline is 'Darr Ke Aage Jeet Hai'?", a:"Mountain Dew", e:"The line means 'victory lies beyond fear.'" },
+          { q:"Which brand's tagline is 'Taller, Stronger, Sharper'?", a:"Horlicks", e:"It was marketed as a malt-based health drink for growing children." }
         ],
         [
-          { q:"Which actor holds an engineering degree and worked as an assistant director on a two-part crime saga before acting, and is the son of a veteran stunt coordinator?", a:"Vicky Kaushal", e:"He assisted on Gangs of Wasseypur. His father, Sham Kaushal, is a well-known action director." },
-          { q:"Which actor, after studying at a university in the United States, worked as a junior copywriter at an advertising agency before auditioning for his debut film?", a:"Ranveer Singh", e:"His debut was Band Baaja Baaraat (2010), made by Yash Raj Films." },
-          { q:"Which actress made her screen debut in the mid-1990s on a long-running sitcom about a mother of five daughters, years before her first film role?", a:"Vidya Balan", e:"The sitcom was Hum Paanch. Her film debut came with Parineeta (2005)." },
-          { q:"Which actor, the son of a celebrated character actor, was a background dancer in a 1997 romantic musical before moving on to leading roles?", a:"Shahid Kapoor", e:"He danced in Dil To Pagal Hai and Taal. His father is Pankaj Kapur." },
-          { q:"Which actor with an engineering degree worked as a public-speaking trainer before acting, and later wrote, directed and starred in a film about a rocket scientist who was falsely accused of espionage?", a:"R. Madhavan", e:"The film is Rocketry: The Nambi Effect (2022)." }
+          { q:"Which film features the dialogue 'Kitne aadmi the?'", a:"Sholay", e:"Gabbar Singh, played by Amjad Khan, asks it in the 1975 film directed by Ramesh Sippy." },
+          { q:"Which film features the dialogue 'Mere paas maa hai'?", a:"Deewaar", e:"It is Shashi Kapoor's reply to Amitabh Bachchan's list of possessions in the 1975 Yash Chopra film." },
+          { q:"Which film features the dialogue 'All is well'?", a:"3 Idiots", e:"The 2009 film by Rajkumar Hirani, starring Aamir Khan, made the phrase a national catchphrase." },
+          { q:"Which film features the dialogue 'Babumoshai, zindagi badi honi chahiye, lambi nahin'?", a:"Anand", e:"Rajesh Khanna's character says it in the 1971 Hrishikesh Mukherjee film; the line means 'life should be big, not long.'" },
+          { q:"Which film features the dialogue 'Aapke paon dekhe, bahut haseen hain'?", a:"Pakeezah", e:"It is a note left beside the sleeping heroine on a train in the 1972 film, written by a passenger played by Raaj Kumar." }
         ],
         [
-          { q:"Which brand's tagline is 'Taste the Rainbow'?", a:"Skittles", e:"The campaign began in the mid-1990s and has run for decades." },
-          { q:"Which brand's tagline is 'Have It Your Way'?", a:"Burger King", e:"Introduced in 1974, it reflects the chain's promise to customize orders." },
-          { q:"Which brand's tagline is 'The Quicker Picker-Upper'?", a:"Bounty", e:"The paper-towel brand's slogan dates to the 1970s and was voiced in TV ads by actress Nancy Walker." },
-          { q:"Which brand's tagline is 'Breakfast of Champions'?", a:"Wheaties", e:"The line dates to the 1930s, and athletes have appeared on its cereal boxes ever since." },
-          { q:"Which brand's tagline is 'Don't Leave Home Without It'?", a:"American Express", e:"The slogan was popularized in 1970s TV ads featuring actor Karl Malden." }
+          { q:"Which wicketkeeper-captain became the first to win all three ICC white-ball trophies, lifting the T20 World Cup in 2007, the World Cup in 2011 and the Champions Trophy in 2013?", a:"MS Dhoni", e:"He hit the winning six in the 2011 final at the Wankhede Stadium in Mumbai." },
+          { q:"Which captain scored an unbeaten 175 against Zimbabwe at Tunbridge Wells in 1983, an innings of which no television footage exists because of a BBC strike?", a:"Kapil Dev", e:"India went on to win that World Cup at Lord's, beating the West Indies in the final." },
+          { q:"Who became India's first individual Olympic gold medallist by winning the 10m air rifle event at Beijing in 2008?", a:"Abhinav Bindra", e:"His father built a shooting range at the family home, where he trained as a teenager." },
+          { q:"Which badminton player won the All England Championships in 1980 and is regarded as the first Indian to reach world number one?", a:"Prakash Padukone", e:"He beat Indonesia's Liem Swie King in the 1980 All England final." },
+          { q:"Which all-rounder hit six sixes in an over while playing for Bombay against Baroda in the 1984-85 Ranji Trophy season?", a:"Ravi Shastri", e:"In the same match he scored the fastest first-class double century at the time, in 113 minutes." }
         ]
       ]
     },
     {
       title: 'ROUND 2',
-      topics: ["Indian History","Women of India","F.R.I.E.N.D.S","Guess the Sportsman","Game of Thrones"],
+      topics: ["Hindi Music","Indian Culture & Food","Who is X","Indian Mythology","Women of India"],
       questions: [
         [
-          { q:"Which Mughal emperor, believed never to have learned to read or write, built a royal library of tens of thousands of manuscripts and had books read aloud to him daily?", a:"Akbar", e:"He ruled from 1556 to 1605 and founded a short-lived syncretic faith called Din-i Ilahi." },
-          { q:"Which revolutionary, executed in March 1931 at the age of 23, threw non-lethal bombs in the Central Legislative Assembly in 1929 and later asked to be shot rather than hanged?", a:"Bhagat Singh", e:"His request for a firing squad was refused. He was hanged in Lahore along with Sukhdev and Rajguru." },
-          { q:"Which 1764 engagement, fought against the combined forces of the Nawab of Awadh, the deposed Nawab of Bengal and the Mughal emperor, led to the East India Company winning the right to collect revenue in Bengal the following year?", a:"The Battle of Buxar", e:"The 1765 Treaty of Allahabad granted the Company the diwani rights." },
-          { q:"Which Delhi sultan controlled the market prices of grain and cloth by decree, and repelled several Mongol invasions in the early 1300s?", a:"Alauddin Khilji", e:"He also began building the Alai Minar, which was never completed." },
-          { q:"Which Gupta ruler, whose conquests are recorded on an inscribed pillar at Allahabad, was nicknamed the 'Napoleon of India' by a British historian?", a:"Samudragupta", e:"The historian was Vincent Smith. The pillar carries a long Sanskrit inscription by the court poet Harishena." }
+          { q:"Which composer won two Academy Awards on the same night in 2009 for the score and a song from Slumdog Millionaire?", a:"A. R. Rahman", e:"Nicknamed the 'Mozart of Madras', he began his film career with the Tamil film Roja in 1992." },
+          { q:"Which singer won the television contest Sa Re Ga Ma as a child in 1996 and made her film debut with Devdas in 2002?", a:"Shreya Ghoshal", e:"She won the National Award for Best Female Playback Singer for that debut film." },
+          { q:"Which composer scored Dhoom, Jab We Met and Ae Dil Hai Mushkil, and won a Filmfare Award for Barfi!?", a:"Pritam", e:"His full name is Pritam Chakraborty, and he is from Kolkata." },
+          { q:"Which composer, known for his heavy gold jewellery, popularised disco in Hindi cinema through the 1982 film Disco Dancer?", a:"Bappi Lahiri", e:"He was often called the 'Disco King' of Hindi film music." },
+          { q:"Which composer, born in Lucknow, wove Hindustani classical ragas into Baiju Bawra and Mother India, and received the Dadasaheb Phalke Award in 1982?", a:"Naushad", e:"He was awarded the Padma Bhushan in 1992." }
         ],
         [
-          { q:"Which tennis player, at 17, became the first Indian woman to win a WTA singles title, doing so in her home city in 2004?", a:"Sania Mirza", e:"She later reached world No. 1 in women's doubles and won six Grand Slam titles." },
-          { q:"Which author and philanthropist became the first woman engineer hired at TELCO after sending a postcard to its chairman, protesting a job advertisement that sought only male candidates?", a:"Sudha Murty", e:"She later chaired the Infosys Foundation. Her daughter Akshata is married to former UK Prime Minister Rishi Sunak." },
-          { q:"Which singer, who owns a chain of restaurants in the Gulf and the UK, was cited by Guinness as the most recorded artist in music history?", a:"Asha Bhosle", e:"Guinness counted more than 11,000 songs, in over twenty languages." },
-          { q:"Which former CEO of a global beverage and snacks company played guitar in an all-girl rock band as a student in Chennai?", a:"Indra Nooyi", e:"Her college band was called Logical Fallacies. She led PepsiCo from 2006 to 2018." },
-          { q:"Which novelist, who trained as an architect and once acted in a film, won the Booker Prize in 1997 for her debut novel?", a:"Arundhati Roy", e:"She acted in Massey Sahib (1985). Her debut novel is The God of Small Things." }
+          { q:"Which spring festival involves lighting bonfires on the eve and throwing coloured powder the next day?", a:"Holi", e:"The bonfire commemorates the legend of Prahlada and Holika." },
+          { q:"Which triangular fried snack, usually stuffed with spiced potatoes and peas, descends from a Persian pastry called sanbosag?", a:"Samosa", e:"Central Asian traders and cooks brought it to the subcontinent, where it picked up local fillings." },
+          { q:"Which harvest festival of Kerala features a feast served on banana leaves and snake-boat races?", a:"Onam", e:"The festival honours the return of the legendary king Mahabali." },
+          { q:"Which classical dance of north India, known for its fast spins and intricate footwork, evolved from temple storytellers and flourished in the Mughal courts?", a:"Kathak", e:"Its main schools are the Jaipur, Lucknow and Banaras gharanas." },
+          { q:"Which rich gram-flour sweet is said to have been first made in the royal kitchen of Krishnaraja Wadiyar IV by a cook named Kakasura Madappa?", a:"Mysore Pak", e:"It is made from gram flour, ghee and sugar, and is known for melting in the mouth." }
         ],
         [
-          { q:"Which working title did the pilot script carry before it became the show's final title?", a:"Insomnia Cafe", e:"It was also developed as 'Six of One' and 'Friends Like Us' before the final title was chosen." },
-          { q:"In which year did the show win its only Emmy for Outstanding Comedy Series?", a:"2002", e:"It had been nominated several times before. One of its leads also won Outstanding Lead Actress that year." },
-          { q:"Which actor, later the director of a 2008 superhero film, played a wealthy man who dated Monica and wanted to become an Ultimate Fighting competitor?", a:"Jon Favreau", e:"He played Pete Becker across several episodes, and later directed Iron Man." },
-          { q:"Which Oscar-nominated actress played Chandler's father, a Las Vegas drag performer?", a:"Kathleen Turner", e:"She was nominated for the Best Actress Oscar for Peggy Sue Got Married." },
-          { q:"In which episode do the six lead characters play a trivia game with their apartments at stake?", a:"The One with the Embryos", e:"It is season 4, episode 12, and pits Monica and Rachel against Chandler and Joey." }
+          { q:"X was born in Skopje, founded the Missionaries of Charity in Kolkata in 1950 and received the Nobel Peace Prize in 1979. Who is X?", a:"Mother Teresa", e:"She was canonised as a saint in 2016." },
+          { q:"X, a monk born in Kolkata in 1863 and a disciple of Ramakrishna, electrified the 1893 Parliament of the World's Religions in Chicago with an address that began 'Sisters and brothers of America'. Who is X?", a:"Swami Vivekananda", e:"His birthday, 12 January, is observed as National Youth Day." },
+          { q:"X was founded in 1868 as a trading firm by a Parsi businessman who dreamed of a steel plant, a hydroelectric project, a luxury hotel and an institute of science. Who or what is X?", a:"Tata Group", e:"The founder was Jamsetji Tata, and the hotel, the Taj Mahal Palace in Mumbai, opened in 1903." },
+          { q:"X is an engineer, born in Kozhikode in 1921, whose cooperative model at Anand in Gujarat helped make India the world's largest milk producer. Who is X?", a:"Verghese Kurien", e:"He is known as the 'Father of the White Revolution' and led Operation Flood." },
+          { q:"X began in Mumbai in 1959, when seven women borrowed 80 rupees to start rolling a thin lentil wafer; today it is a cooperative with tens of thousands of women members. What is X?", a:"Lijjat Papad", e:"The full name is Shri Mahila Griha Udyog Lijjat Papad." }
         ],
         [
-          { q:"Which footballer is the only player to have won three FIFA World Cups, collecting his first at the age of 17?", a:"Pelé", e:"He won in 1958, 1962 and 1970, and remains the youngest World Cup winner." },
-          { q:"Which tennis player has spent more than 400 weeks ranked world No. 1, the most in men's history?", a:"Novak Djokovic", e:"He passed Steffi Graf's all-time mark of 377 weeks in 2021." },
-          { q:"Which golfer equalled Sam Snead's record of 82 PGA Tour wins at a tournament in Japan in 2019?", a:"Tiger Woods", e:"He won the Zozo Championship, held near Tokyo." },
-          { q:"Which driver holds the Formula 1 record for the most Grand Prix victories, with more than 100?", a:"Lewis Hamilton", e:"He also shares the record of seven world titles with Michael Schumacher." },
-          { q:"Which squash player went unbeaten for more than five years, winning 555 consecutive matches?", a:"Jahangir Khan", e:"The streak ran from April 1981 to November 1986 and is widely cited as the longest in professional sport." }
+          { q:"Which devotee of Rama is said to have leapt across the sea to Lanka and carried a whole mountain to bring the Sanjeevani herb?", a:"Hanuman", e:"The mountain, in the Ramayana, is Dronagiri in the Himalayas." },
+          { q:"Which firstborn son of Kunti, raised by a charioteer, was killed by Arjuna at Kurukshetra when his chariot wheel sank into the ground?", a:"Karna", e:"He is also known as Radheya and as the king of Anga." },
+          { q:"Which tribal prince of the Nishadas, turned away by Drona, cut off his right thumb as a teacher's fee?", a:"Ekalavya", e:"He had taught himself archery by practising before a clay image of Drona." },
+          { q:"Which young warrior, son of Arjuna and Subhadra, learned in the womb how to enter the chakravyuha formation but not how to leave it?", a:"Abhimanyu", e:"He was killed on the thirteenth day of the Kurukshetra war." },
+          { q:"Which aged vulture-king tried to stop Ravana from abducting Sita and fell mortally wounded?", a:"Jatayu", e:"Rama performed his last rites." }
         ],
         [
-          { q:"Which character is stabbed repeatedly by fellow members of his own order at a northern fortress, and is later brought back to life by a priestess of a foreign fire god?", a:"Jon Snow", e:"After returning, he is eventually named Lord Commander and later King in the North." },
-          { q:"Which character, after repeatedly boasting that he will win back the Iron Throne with an army bought through his sister's marriage, is killed when molten metal is poured over his head?", a:"Viserys Targaryen", e:"Khal Drogo killed him with a pot of molten gold." },
-          { q:"Which character, sent to the Night's Watch by a father who threatened to kill him, later heals a knight's greyscale at the Citadel using a forbidden treatment?", a:"Samwell Tarly", e:"He also steals his family's Valyrian steel sword, Heartsbane, when he leaves." },
-          { q:"Which would-be king burns his own daughter at the stake after being convinced it will turn the tide of his campaign?", a:"Stannis Baratheon", e:"A priestess of the Lord of Light had told him the sacrifice would bring victory." },
-          { q:"Which character promised his dying sister, at a remote tower, that he would keep a secret about her child for the rest of his life?", a:"Ned Stark", e:"The place is called the Tower of Joy, and the child's true parentage is only revealed years later." }
+          { q:"Which prime minister, who studied at Tagore's Santiniketan before Oxford, was given the name Priyadarshini by the poet?", a:"Indira Gandhi", e:"She remains India's only woman Prime Minister." },
+          { q:"Which astronaut, nicknamed Montu at home, studied aeronautical engineering at Punjab Engineering College and died aboard Columbia in 2003?", a:"Kalpana Chawla", e:"She was born in Karnal, Haryana." },
+          { q:"Which poet, whose first collection The Golden Threshold appeared in 1905, became the first woman Governor of an Indian state in 1947?", a:"Sarojini Naidu", e:"She governed the United Provinces, now Uttar Pradesh." },
+          { q:"Which teacher opened a school for girls at Bhide Wada in Pune in 1848, and reportedly carried a spare sari to class because passers-by pelted her with dirt?", a:"Savitribai Phule", e:"She worked alongside her husband, Jyotirao Phule." },
+          { q:"Which woman, who graduated in 1886 from the Women's Medical College of Pennsylvania, was among the first Indian women to earn a Western medical degree and died of tuberculosis at 21?", a:"Anandi Gopal Joshi", e:"Her husband, Gopalrao Joshi, strongly supported her education." }
         ]
       ]
     },
     {
       title: 'ROUND 3',
-      topics: ["Origins of English Words","Indian Brands","Indian Sports","F.R.I.E.N.D.S","Guess the Singer"],
+      topics: ["Indian History","Bollywood Trivia","Origins of English Words","Indian Geography & Monuments","Indian Science & Space"],
       questions: [
         [
-          { q:"Which English word for an overland expedition to observe wildlife comes from a Swahili word that was itself borrowed from an Arabic word meaning 'journey'?", a:"Safari", e:"The Arabic word is 'safar.'" },
-          { q:"Which English word for a common sweetener traces back, through Persian and Arabic, to a Sanskrit word that originally meant 'grit' or 'gravel'?", a:"Sugar", e:"The Sanskrit word is 'sharkara,' and sugar crystallization techniques were developed in India." },
-          { q:"Which English word for the number that holds a place with no value comes, through Arabic and Italian, from the Sanskrit word for 'empty' or 'void'?", a:"Zero", e:"The Sanskrit word is 'shunya.' Arabic rendered it as 'sifr,' which also gave English 'cipher.'" },
-          { q:"Which English word for a step-by-step procedure for solving a problem comes from the Latinized name of a ninth-century Persian scholar whose book on calculation introduced Hindu-Arabic numerals to Europe?", a:"Algorithm", e:"He was Muhammad ibn Musa al-Khwarizmi. The word 'algebra' also traces to the title of one of his books." },
-          { q:"Which English word for a killer who targets a prominent person, usually for political reasons, is widely believed to come from an Arabic word linked to a medieval Ismaili sect and the drug hashish?", a:"Assassin", e:"It is believed to derive from 'hashishin,' a name applied to the Nizari Ismailis, though the link to the drug is debated by historians." }
+          { q:"Which British officer ordered troops to open fire on an unarmed crowd at Jallianwala Bagh in Amritsar on 13 April 1919?", a:"Reginald Dyer", e:"The Hunter Commission later censured him, and he was forced to retire." },
+          { q:"Which conqueror used field artillery and matchlock-armed troops to defeat Ibrahim Lodi at Panipat in 1526?", a:"Babur", e:"His memoir, the Baburnama, is written in Chagatai Turkic." },
+          { q:"Which 1757 engagement, over in a few hours because several commanders of the Nawab of Bengal held back, put the East India Company on the road to controlling Bengal?", a:"Battle of Plassey", e:"Robert Clive faced Nawab Siraj ud-Daulah, whose general Mir Jafar had secretly agreed to defect." },
+          { q:"Which ruler of Mysore had a mechanical tiger automaton, now displayed in a London museum, built to show a tiger mauling a European soldier?", a:"Tipu Sultan", e:"The toy, known as Tipu's Tiger, is at the Victoria and Albert Museum." },
+          { q:"Which ancient Buddhist university in Bihar, visited by the Chinese monk Xuanzang, is said to have been ransacked around 1200 by forces of Bakhtiyar Khilji?", a:"Nalanda", e:"Its ruins are a UNESCO World Heritage Site." }
         ],
         [
-          { q:"Which Indian chain opened its first outlet on Bengaluru's Brigade Road in 1996, backed by a family of plantation owners from Chikmagalur?", a:"Cafe Coffee Day", e:"It was founded by V. G. Siddhartha, whose family owned coffee estates in Chikmagalur." },
-          { q:"Which bottled-water brand, begun by an Italian businessman, was bought by an Indian soft-drink company in 1969?", a:"Bisleri", e:"It was originally sold in glass bottles in Mumbai." },
-          { q:"Which motorcycle brand, founded in England in 1901, is regarded as the world's oldest still in continuous production, and is now made in Chennai?", a:"Royal Enfield", e:"Its Indian arm began assembling motorcycles in Madras in 1955." },
-          { q:"Which brand traces its origin to a sandalwood oil factory set up by a princely state after World War I disrupted its exports?", a:"Mysore Sandal Soap", e:"The princely state of Mysore set up its sandalwood oil factory in the late 1910s, and the soap followed soon after." },
-          { q:"Which cosmetics brand, launched by a Tata company in 1952 at the prime minister's urging to stem imports of foreign beauty products, takes its name from a French opera?", a:"Lakme", e:"Its name is the French form of Lakshmi. The opera is Leo Delibes's Lakme." }
+          { q:"Which 2001 film about a cricket match against British officers became the third Indian film nominated for the Best Foreign Language Film Oscar?", a:"Lagaan", e:"It was directed by Ashutosh Gowariker and starred Aamir Khan." },
+          { q:"Which actor-producer, known for his stylish mannerisms and tilted head, founded Navketan Films in 1949 with his elder brother Chetan?", a:"Dev Anand", e:"He starred in Guide (1965), based on R. K. Narayan's novel." },
+          { q:"Which 1960 epic was in production for well over a decade and features a song sequence shot in a replica of a glass-mirrored palace?", a:"Mughal-E-Azam", e:"Directed by K. Asif, it was re-released in colour in 2004." },
+          { q:"Which actor made his debut in Shyam Benegal's Nishant in 1975 and later co-founded the Motley theatre group?", a:"Naseeruddin Shah", e:"He won the National Award for Best Actor for Paar in 1984." },
+          { q:"Which director's 1959 film Kaagaz Ke Phool, India's first CinemaScope film, flopped on release but is now regarded as a classic?", a:"Guru Dutt", e:"The failure hurt him deeply, and he never directed another film, though he continued to produce and act." }
         ],
         [
-          { q:"Which Indian batsman has faced more balls in Test cricket than anyone else in history, over 31,000?", a:"Rahul Dravid", e:"He faced 31,258 balls and retired with 13,288 Test runs." },
-          { q:"Which hockey legend, whose birthday on 29 August is observed as National Sports Day, won Olympic golds in 1928, 1932 and 1936?", a:"Dhyan Chand", e:"India won all three of those Olympic hockey finals, including 8-1 against Germany in 1936." },
-          { q:"Which chess player became India's first grandmaster in 1988, and has held the world title in knockout, tournament and match formats?", a:"Viswanathan Anand", e:"He was undisputed world champion from 2007 to 2013." },
-          { q:"Which cricketer, trained in classical dance as a child, became the first woman to score 7,000 runs in one-day internationals?", a:"Mithali Raj", e:"She trained in Bharatanatyam and captained India for over a decade." },
-          { q:"Which wrestler became the first Indian to win individual Olympic medals at two successive Games, bronze at Beijing 2008 and silver at London 2012?", a:"Sushil Kumar", e:"It was a feat later matched by a badminton player." }
+          { q:"Which English word for a hair-washing product comes from a Hindi word meaning 'to press' or 'to knead'?", a:"Shampoo", e:"British colonists in India first used it for a scalp massage." },
+          { q:"Which English word meaning to plunder, or the stolen goods themselves, comes from the Hindi lut?", a:"Loot", e:"It entered English in the late 1700s." },
+          { q:"Which English word for a one-storey house comes from a Hindi word meaning 'of Bengal'?", a:"Bungalow", e:"The Hindi word is 'bangla,' after the low thatched cottages of Bengal." },
+          { q:"Which English word, now used for an online persona, comes from a Sanskrit word meaning 'descent' that describes a deity coming to earth?", a:"Avatar", e:"Vishnu's ten avatars are the best-known examples." },
+          { q:"Which English word for an unstoppable force comes from the title of a god whose giant chariot is pulled at an annual festival at Puri?", a:"Juggernaut", e:"The title is Jagannath, 'Lord of the Universe.'" }
         ],
         [
-          { q:"Which cast member was originally cast as the radio producer Roz on Frasier, but was let go from that show before it aired?", a:"Lisa Kudrow", e:"She was soon cast in this sitcom instead, and won a Supporting Actress Emmy for it in 1998." },
-          { q:"Which cast member directed ten episodes of the series?", a:"David Schwimmer", e:"He directed episodes across several seasons in addition to starring in the show." },
-          { q:"Which actor, first hired as an uncredited extra, played the Central Perk manager across most of the show's run?", a:"James Michael Tyler", e:"His character began as a background figure before becoming a recurring role." },
-          { q:"Roughly how many millions of US viewers tuned in to watch the series finale in May 2004?", a:"About 52.5 million", e:"It ranks among the most-watched TV finales in US history." },
-          { q:"In which season 3 episode does the central couple's famous dispute, over whether they were separated at the time of a certain betrayal, reach its climax?", a:"The One with the Morning After", e:"It is season 3, episode 15." }
+          { q:"Which marble mausoleum on the Yamuna in Agra took roughly twenty years to complete after 1632?", a:"Taj Mahal", e:"Shah Jahan commissioned it in memory of Mumtaz Mahal." },
+          { q:"Which former capital of the Vijayanagara Empire, strewn with boulders along the Tungabhadra river, has a stone chariot at its Vittala temple complex?", a:"Hampi", e:"Its ruins are a UNESCO World Heritage Site." },
+          { q:"Which Brahmaputra river island in Assam is often called the largest river island in the world?", a:"Majuli", e:"It is home to Vaishnavite monasteries called satras and is shrinking because of erosion." },
+          { q:"Which rock-cut Buddhist monasteries near Aurangabad in Maharashtra were rediscovered in 1819 by a British officer on a tiger hunt?", a:"Ajanta Caves", e:"The officer was John Smith of the Madras Army, and the site is known for its murals." },
+          { q:"Which Odisha lagoon, the largest brackish-water lagoon in Asia, is a winter home to migratory birds and Irrawaddy dolphins?", a:"Chilika Lake", e:"It opens into the Bay of Bengal." }
         ],
         [
-          { q:"Which artist's 2008 single reimagines a famous Shakespearean romance with a happy ending, with the narrator pleading with a disapproving father not to send her suitor away?", a:"Taylor Swift", e:"The song is 'Love Story,' from her 2008 album Fearless." },
-          { q:"Which British band's 2000 breakthrough single has a narrator who would do anything for a loved one beneath a sky of stars, and was filmed with its singer walking along a beach in one continuous take?", a:"Coldplay", e:"The song is 'Yellow,' and the video was shot at Studland Bay in Dorset." },
-          { q:"Which band's 1979 single, a UK Christmas number one, features a choir of north London schoolchildren protesting against rigid teaching and thought control?", a:"Pink Floyd", e:"The song is 'Another Brick in the Wall (Part 2),' from the album The Wall, with the Islington Green School choir." },
-          { q:"Which band's eight-minute 1971 epic, never released as a single, begins as a gentle acoustic and recorder piece about a woman convinced she can buy her way to heaven, before erupting into a hard-rock finale?", a:"Led Zeppelin", e:"The song is 'Stairway to Heaven,' from the band's untitled fourth album." },
-          { q:"Which artist's song, best known through a live recording from a 1975 London concert, recalls evenings in a poor Kingston neighbourhood and comforts a woman, telling her to stop weeping?", a:"Bob Marley", e:"The song is 'No Woman, No Cry,' recorded live at the Lyceum Theatre with the Wailers." }
+          { q:"Who became the first Indian to travel into space, in April 1984 aboard Soyuz T-11, as part of a joint programme with the Soviet Union?", a:"Rakesh Sharma", e:"He was an Indian Air Force pilot and spent about eight days aboard the Salyut 7 station." },
+          { q:"Which spacecraft, launched from Sriharikota in November 2013 on India's first interplanetary mission, entered orbit around the fourth planet in September 2014 on its first attempt?", a:"Mangalyaan (Mars Orbiter Mission)", e:"India became the first Asian nation to reach that orbit, at a cost of about 450 crore rupees." },
+          { q:"Which self-taught mathematician from Kumbakonam told G. H. Hardy that 1729, the number of a taxi, is the smallest number expressible as the sum of two cubes in two different ways?", a:"Srinivasa Ramanujan", e:"The number is now called the Hardy-Ramanujan number, and he died in 1920 aged 32." },
+          { q:"Which physicist founded the Tata Institute of Fundamental Research, chaired India's Atomic Energy Commission, and died in the crash of Air India Flight 101 near Mont Blanc in 1966?", a:"Homi Bhabha", e:"The Bhabha Atomic Research Centre in Mumbai is named after him." },
+          { q:"Which launch vehicle put 104 satellites into orbit in a single mission on 15 February 2017, a record at the time?", a:"PSLV (Polar Satellite Launch Vehicle)", e:"The flight was PSLV-C37, which carried a Cartosat satellite and 103 smaller ones." }
         ]
       ]
     },
     {
       title: 'ROUND 4',
-      topics: ["Bollywood Theme","Who is X","Game of Thrones","Guess the Actor","Guess the Sportsman"],
+      topics: ["Guess the Brand","Guess the Movie","Indian Sports","Hindi Music","Indian Culture & Food"],
       questions: [
         [
-          { q:"Which 2006 film follows a group of college friends in Delhi who are cast in a British filmmaker's documentary about independence-era revolutionaries, and later take up the cause themselves after a personal tragedy?", a:"Rang De Basanti", e:"Directed by Rakeysh Omprakash Mehra, it was chosen as India's entry for the Best Foreign Language Film Oscar." },
-          { q:"Which 2013 film is set in Mumbai and begins with a delivery error by the city's tiffin-carrier network, leading a housewife and a soon-to-retire accountant to exchange handwritten notes?", a:"The Lunchbox", e:"Directed by Ritesh Batra, it stars Irrfan Khan and Nimrat Kaur." },
-          { q:"Which 2012 thriller follows a pregnant woman from London who searches Kolkata for her missing husband?", a:"Kahaani", e:"Directed by Sujoy Ghosh, it is famous for its final twist, set during Durga Puja." },
-          { q:"Which 2012 biographical film tells the story of a champion steeplechase runner from the Indian Army who takes to banditry in the Chambal ravines after a land dispute?", a:"Paan Singh Tomar", e:"Irrfan Khan won the National Award for Best Actor for the title role." },
-          { q:"Which 2003 crime drama transplants a famous tragedy about a Scottish nobleman's rise and fall into the Mumbai underworld?", a:"Maqbool", e:"Directed by Vishal Bhardwaj, it was followed by his Shakespeare adaptations Omkara and Haider." }
+          { q:"Which brand's tagline is 'Tedha Hai Par Mera Hai'?", a:"Kurkure", e:"The line means 'it may be crooked, but it's mine,' echoing the snack's irregular shapes." },
+          { q:"Which brand's tagline is 'Zindagi Ke Saath Bhi, Zindagi Ke Baad Bhi'?", a:"LIC (Life Insurance Corporation of India)", e:"The line means 'with you in life, and after life too.'" },
+          { q:"Which brand's tagline is 'Har Ek Friend Zaroori Hota Hai'?", a:"Airtel", e:"The line means 'every friend is important.'" },
+          { q:"Which brand's tagline is 'It's About Time'?", a:"Titan", e:"The line was long used for the watchmaker owned by a Tata company." },
+          { q:"Which brand's tagline is 'G for Genius'?", a:"Parle-G", e:"The biscuit was first sold as Parle Gluco, and the G originally stood for glucose." }
         ],
         [
-          { q:"Which email service, launched in 1996 by two engineers, originally capitalized letters in its name to highlight the markup language it was built on?", a:"Hotmail", e:"It was styled HoTMaiL. Microsoft bought it in 1997 for a reported 400 million US dollars, and co-founder Sabeer Bhatia was born in Chandigarh." },
-          { q:"Which snack's inventor, a food-storage chemist, asked for some of his ashes to be buried inside the tall can he designed for it?", a:"Pringles", e:"Fredric Baur designed the stackable crisp's can, and his family honored his request." },
-          { q:"Which tissue brand's original material, cellucotton, was developed during World War I as a cheaper substitute for cotton in wound dressings?", a:"Kleenex", e:"It was relaunched in 1924 as a disposable cold-cream remover." },
-          { q:"Which candy's name comes from the first, middle and last letters of the German word for peppermint, and was originally marketed to adult smokers?", a:"Pez", e:"It was launched in Austria in 1927, and the character-topped dispensers came decades later." },
-          { q:"Which skincare staple's inventor, a chemist who had noticed oil-rig workers using a waxy residue on their cuts, reportedly swallowed a spoonful of it every day to prove it was safe?", a:"Vaseline", e:"Robert Chesebrough patented the process in 1872 and lived to the age of 96." }
+          { q:"Which film features the dialogue 'Picture abhi baaki hai mere dost'?", a:"Om Shanti Om", e:"It is Shah Rukh Khan's line in Farah Khan's 2007 film." },
+          { q:"Which film features the dialogue 'Thappad se darr nahi lagta sahab, pyaar se lagta hai'?", a:"Dabangg", e:"Salman Khan plays the corrupt cop Chulbul Pandey in the 2010 film." },
+          { q:"Which film features the dialogue 'Tareekh pe tareekh, tareekh pe tareekh'?", a:"Damini", e:"Sunny Deol's lawyer delivers it in a 1993 courtroom scene, along with the 'dhai kilo ka haath' line." },
+          { q:"Which film features the dialogue 'Jab tak baithne ko na kaha jaaye, sharafat se khade raho'?", a:"Zanjeer", e:"Amitabh Bachchan's inspector says it in the 1973 film that made him the 'angry young man' of Hindi cinema." },
+          { q:"Which film features the dialogue 'Hum jahan khade ho jaate hain, line wahin se shuru hoti hai'?", a:"Kaalia", e:"Amitabh Bachchan delivers it in the 1981 film directed by Tinnu Anand." }
         ],
         [
-          { q:"Which character learns to wear other people's faces while training with a guild of assassins, and is told she must give up her own name?", a:"Arya Stark", e:"She trained at the House of Black and White in Braavos." },
-          { q:"Which exiled knight secretly reports on a young queen's movements to a spymaster back in Westeros, and is banished by her when she discovers it?", a:"Jorah Mormont", e:"He first reported to Varys, and later became fiercely loyal to her." },
-          { q:"Which character gives birth to a shadow that assassinates a claimant to the throne inside his own tent?", a:"Melisandre", e:"The shadow killed Renly Baratheon." },
-          { q:"Which patriarch, said to be the wealthiest man in the realm, is killed by his own son while sitting on a privy?", a:"Tywin Lannister", e:"He was shot with a crossbow by Tyrion Lannister." },
-          { q:"Which Dornish prince, nicknamed after a venomous snake, uses a poisoned spear in a duel to avenge his sister's murder?", a:"Oberyn Martell", e:"He fought Gregor Clegane, and was killed when his opponent crushed his skull." }
+          { q:"Which batsman became the first to score a double century in a men's one-day international, an unbeaten 200 against South Africa at Gwalior in 2010?", a:"Sachin Tendulkar", e:"He retired in 2013 as the only man to score 100 international centuries." },
+          { q:"Which badminton player became the first Indian woman to win two individual Olympic medals, silver at Rio in 2016 and bronze at Tokyo in 2020?", a:"P. V. Sindhu", e:"She also won the 2019 World Championships in Basel, India's first gold at the event." },
+          { q:"Which batsman hit six sixes in an over off Stuart Broad at the 2007 T20 World Cup in Durban?", a:"Yuvraj Singh", e:"He reached fifty in 12 balls in that innings, which stood as the fastest T20 international fifty for sixteen years." },
+          { q:"Which sprinter missed an Olympic medal in the 400m hurdles at Los Angeles in 1984 by one-hundredth of a second?", a:"P. T. Usha", e:"She was beaten to bronze by Romania's Cristieana Cojocaru." },
+          { q:"Which boxer, a six-time world champion, won Olympic bronze at London 2012?", a:"Mary Kom", e:"She hails from Manipur and was nominated to the Rajya Sabha in 2016." }
         ],
         [
-          { q:"Which actor, the son of a stunt choreographer, made his 1991 debut with a scene in which he stood with each foot on a separate moving motorcycle?", a:"Ajay Devgn", e:"The film was Phool Aur Kaante. His father was action director Veeru Devgan." },
-          { q:"Which actress, the daughter of a former All England badminton champion, played the sport at national level as a junior before turning to modelling?", a:"Deepika Padukone", e:"She has also spoken openly about mental health and founded a foundation on the subject." },
-          { q:"Which actor trained at a New York institute known for method acting, and worked as an assistant director on a 2005 Sanjay Leela Bhansali film before his own debut?", a:"Ranbir Kapoor", e:"He assisted on Black before debuting in Saawariya (2007), and trained at the Lee Strasberg Theatre and Film Institute." },
-          { q:"Which actress, whose parents hoped she would become a doctor, left home for Delhi at 16 to pursue modelling before turning to acting?", a:"Kangana Ranaut", e:"She later also moved into directing." },
-          { q:"Which actor won the 'Sword of Honour' at his Delhi school, and was later made a Chevalier of France's Legion of Honour?", a:"Shah Rukh Khan", e:"He studied economics at Hansraj College before moving to Mumbai, and France awarded him the Legion of Honour in 2014." }
+          { q:"Which playback singer, a six-time Filmfare winner who died on 31 July 1980, was the voice of Shammi Kapoor's songs in the 1960s?", a:"Mohammed Rafi", e:"He also won a National Award in 1977 for a song from the film Hum Kisise Kum Naheen." },
+          { q:"Which singer, the voice behind songs in Anari and Sangam, died in 1976 in the middle of a concert tour in Detroit?", a:"Mukesh", e:"He was scheduled to perform that night with Lata Mangeshkar." },
+          { q:"Which composer, nicknamed Pancham, scored Teesri Manzil and Amar Prem, and was the son of another leading film composer?", a:"R. D. Burman", e:"His wife was the singer Asha Bhosle." },
+          { q:"Which poet and lyricist, born Sampooran Singh Kalra, shared an Oscar in 2009 for the song Jai Ho?", a:"Gulzar", e:"He has also directed films such as Mere Apne and Aandhi." },
+          { q:"Which sitar maestro, awarded the Bharat Ratna in 1999, taught the instrument to Beatles guitarist George Harrison?", a:"Ravi Shankar", e:"His daughter Anoushka Shankar is also a sitarist." }
         ],
         [
-          { q:"Which boxer became the youngest heavyweight world champion in history, winning the WBC title in 1986 at the age of 20?", a:"Mike Tyson", e:"He was 20 years and 4 months old when he beat Trevor Berbick." },
-          { q:"Which baseball player hit safely in 56 consecutive games in 1941, a record that still stands?", a:"Joe DiMaggio", e:"The streak ran from 15 May to 16 July 1941, with the New York Yankees." },
-          { q:"Which gymnast held the record for most Olympic medals ever, with 18, for 48 years until it was broken in 2012?", a:"Larisa Latynina", e:"Her haul included nine golds across the 1956, 1960 and 1964 Games. Michael Phelps broke the record." },
-          { q:"Which pole vaulter became the first to clear six metres, and went on to set 35 world records?", a:"Sergey Bubka", e:"He cleared 6.00 m in 1985, and his outdoor record of 6.14 m stood until 2014." },
-          { q:"Which chess player reached the highest rating in history, 2882, in 2014?", a:"Magnus Carlsen", e:"He became world champion in 2013 and held the title until he declined to defend it in 2023." }
+          { q:"Which fermented rice and lentil crepe, often served with sambar and coconut chutney, is a staple of South Indian cuisine?", a:"Dosa", e:"The masala version is filled with spiced potato." },
+          { q:"Which Mumbai snack, a deep-fried potato fritter in a soft bun, is credited to Ashok Vaidya, who sold it near Dadar station in 1966?", a:"Vada Pav", e:"It is often called Mumbai's burger." },
+          { q:"Which syrupy cottage-cheese sweet became the subject of a Geographical Indication dispute between West Bengal and Odisha?", a:"Rasgulla", e:"Both states received separate GI tags: Banglar Rosogolla in 2017 and Odisha Rasagola in 2019." },
+          { q:"Which gathering, rotating every twelve years between Haridwar, Prayagraj, Nashik and Ujjain, is described as the largest peaceful gathering of people in the world?", a:"Kumbh Mela", e:"UNESCO lists it as an Intangible Cultural Heritage of Humanity." },
+          { q:"Which folk art from the Mithila region of Bihar, traditionally drawn by women on mud walls, uses natural pigments and double-line borders?", a:"Madhubani painting", e:"It received a Geographical Indication tag in 2007." }
         ]
       ]
     },
     {
       title: 'ROUND 5',
-      topics: ["Indian History","Women of India","Cars & Racing","Guess the Brand","Guess the Singer"],
+      topics: ["Who is X","Indian Mythology","Women of India","Indian Geography & Monuments","Indian Science & Space"],
       questions: [
         [
-          { q:"Which Mughal emperor, who reigned for nearly 50 years and took the empire to its greatest extent, is said to have funded his personal needs by sewing caps and copying the Quran?", a:"Aurangzeb", e:"He ruled from 1658 to 1707." },
-          { q:"Which seventh-century north Indian emperor, himself the author of the play Ratnavali, hosted a grand assembly at Kannauj attended by the Chinese pilgrim Xuanzang?", a:"Harsha (Harshavardhana)", e:"His court poet Banabhatta wrote his biography, the Harshacharita." },
-          { q:"Which Delhi sultan moved his capital roughly 1,100 km south to Daulatabad and issued token coins of brass and copper?", a:"Muhammad bin Tughlaq", e:"Both experiments ultimately failed, and the capital moved back to Delhi." },
-          { q:"Which sultan, whose capital lay in what is now Afghanistan, launched about seventeen raids into northern India, plundering the Somnath temple in 1025?", a:"Mahmud of Ghazni", e:"He raided repeatedly but did not establish lasting rule in India." },
-          { q:"Which princely state, ruled by a Nizam once counted among the world's richest men, was absorbed into India after a five-day military operation in September 1948?", a:"Hyderabad", e:"The operation was codenamed Operation Polo." }
+          { q:"X was born in Mhow in 1891, chaired the committee that drafted the Constitution and converted to Buddhism in 1956. Who is X?", a:"B. R. Ambedkar", e:"He served as independent India's first Law Minister." },
+          { q:"X began as a gas station attendant in Aden, Yemen, before founding a yarn trading firm in 1958 that grew into India's largest private-sector company. Who is X?", a:"Dhirubhai Ambani", e:"The firm became Reliance Industries." },
+          { q:"X was founded in 1981 by seven engineers who started with 10,000 rupees borrowed from the wife of one founder, and is based in Bengaluru. What is X?", a:"Infosys", e:"The wife was Sudha Murty, and the founder was N. R. Narayana Murthy." },
+          { q:"X, born in Bengal in 1772, campaigned against sati, helped found the Brahmo Samaj and is called the 'Father of the Indian Renaissance'. Who is X?", a:"Raja Ram Mohan Roy", e:"The practice was outlawed in Bengal in 1829." },
+          { q:"X, a singer at Akbar's court, is said to have lit lamps by singing a raga, and has an annual music festival in Gwalior named for him. Who is X?", a:"Tansen", e:"The raga is traditionally Deepak, and he was counted among the Navratnas of the court." }
         ],
         [
-          { q:"Which actress, born Mumtaz Jehan Dehlavi, kept a congenital heart defect secret during her career and died in 1969 at the age of 36?", a:"Madhubala", e:"She played Anarkali in Mughal-E-Azam (1960)." },
-          { q:"Which chief minister, who stood first in her state in school exams and trained as a Bharatanatyam dancer, acted in more than 140 films before entering politics?", a:"Jayalalithaa", e:"She served several terms as Chief Minister of Tamil Nadu between 1991 and 2016." },
-          { q:"Which mathematical prodigy multiplied two randomly chosen 13-digit numbers in 28 seconds in London in 1980, and later contested a Lok Sabha seat against Indira Gandhi?", a:"Shakuntala Devi", e:"The feat took place at Imperial College London and was recorded by Guinness." },
-          { q:"Which filmmaker used earnings from her 1988 Oscar-nominated debut feature about Mumbai street children to set up a charity for street kids?", a:"Mira Nair", e:"The film was Salaam Bombay!, and the charity is the Salaam Baalak Trust." },
-          { q:"Which entrepreneur trained as a master brewer in Australia but, unable to find a brewing job in India as a woman, started a biotechnology company in a garage with Rs 10,000?", a:"Kiran Mazumdar-Shaw", e:"The company is Biocon, founded in Bengaluru in 1978." }
+          { q:"Which deity, whose head was replaced with that of an elephant, is invoked before beginning any new venture?", a:"Ganesha", e:"He is also called Vinayaka and Ganapati." },
+          { q:"Which Kuru patriarch, granted the boon of choosing the time of his own death, lay on a bed of arrows before dying?", a:"Bhishma", e:"He waited for the sun to turn northward before departing." },
+          { q:"Which king of birds, the mount of Vishnu, is also the national emblem of Indonesia?", a:"Garuda", e:"Indonesia's flag carrier is also named after him." },
+          { q:"Which sixth avatar of Vishnu, wielding an axe gifted by Shiva, is said to have created the Konkan and Kerala coast by hurling that axe into the sea?", a:"Parashurama", e:"He is the son of the sage Jamadagni." },
+          { q:"Which princess, born from a sacrificial fire, married the five Pandavas and was dragged into the Kuru court by her hair?", a:"Draupadi", e:"She is also known as Panchali and Krishnaa." }
         ],
         [
-          { q:"Which car, launched in Japan in December 1997, was the world's first mass-produced hybrid?", a:"Toyota Prius", e:"'Prius' is Latin for 'to go before.'" },
-          { q:"Which compact car, designed by Alec Issigonis and launched in 1959, mounted its engine sideways to leave about 80 percent of its floorplan for passengers and luggage?", a:"The original Mini", e:"The layout became the template for most small front-wheel-drive cars." },
-          { q:"Which track near Greater Noida hosted India's only three Formula 1 Grands Prix, from 2011 to 2013?", a:"Buddh International Circuit", e:"Sebastian Vettel won all three races there." },
-          { q:"Which Chennai-born driver became the first Indian to start a Formula 1 Grand Prix, making his debut in Australia in 2005?", a:"Narain Karthikeyan", e:"He drove for Jordan that season." },
-          { q:"Which Formula 1 car, fitted with a large rear fan that pulled it down onto the track, raced only once in 1978, winning before being withdrawn?", a:"Brabham BT46B (the 'fan car')", e:"Niki Lauda won the 1978 Swedish Grand Prix in it, after which the team withdrew it under pressure from rivals." }
+          { q:"Which beauty queen won Miss Universe in 1994 and adopted her first daughter, Renee, at the age of 24?", a:"Sushmita Sen", e:"She was the first Indian to win the Miss Universe title." },
+          { q:"Which politician served as Governor of Rajasthan before becoming India's first woman President in 2007?", a:"Pratibha Patil", e:"She governed Rajasthan from 2004 to 2007." },
+          { q:"Which queen, born Manikarnika and nicknamed Manu, died fighting British forces near Gwalior in June 1858?", a:"Rani Lakshmibai", e:"Her adopted son was Damodar Rao." },
+          { q:"Which mountaineer became the first Indian woman to summit Mount Everest, in May 1984?", a:"Bachendri Pal", e:"She was the fifth woman in the world to reach the summit." },
+          { q:"Which officer became the first woman to join the Indian Police Service, in 1972, and later received the Ramon Magsaysay Award for her prison reforms at Tihar?", a:"Kiran Bedi", e:"She won the Magsaysay Award in 1994." }
         ],
         [
-          { q:"Which brand's tagline is 'Betcha Can't Eat Just One'?", a:"Lay's", e:"The slogan dates to the 1960s and was famously fronted by actor Bert Lahr." },
-          { q:"Which brand's tagline is 'Think Outside the Bun'?", a:"Taco Bell", e:"The campaign launched in the late 1990s, alongside its famous chihuahua mascot." },
-          { q:"Which brand's tagline is 'Where's the Beef?'", a:"Wendy's", e:"The 1984 campaign starred Clara Peller and became a national catchphrase, even turning up in a presidential debate." },
-          { q:"Which brand's tagline is 'When It Absolutely, Positively Has to Be There Overnight'?", a:"FedEx", e:"The slogan launched in 1978, when the company was still called Federal Express." },
-          { q:"Which brand's tagline is 'The Best or Nothing'?", a:"Mercedes-Benz", e:"It echoes a motto of co-founder Gottlieb Daimler, 'Das Beste oder nichts.'" }
+          { q:"Which basalt arch on Mumbai's waterfront, built to commemorate a royal visit in 1911, was where the last British troops left in 1948?", a:"Gateway of India", e:"Its architect was George Wittet." },
+          { q:"Which monument in Hyderabad, with four minarets, was built by Muhammad Quli Qutb Shah in 1591?", a:"Charminar", e:"It is said to have been built to mark the end of a plague epidemic." },
+          { q:"Which white salt desert in Gujarat, near the Pakistan border, floods during the monsoon and hosts a winter festival with tent cities?", a:"Rann of Kutch", e:"Its southern part, the Little Rann, is home to the Indian wild ass." },
+          { q:"Which mangrove delta, shared between India and Bangladesh at the mouth of the Ganges, is famous for Royal Bengal tigers that swim in tidal creeks?", a:"Sundarbans", e:"The name is thought to come from the sundari tree." },
+          { q:"Which 13th-century monument in Odisha, built under King Narasimhadeva I, is shaped like a giant chariot with 24 stone wheels?", a:"Konark Sun Temple", e:"The wheels double as sundials." }
         ],
         [
-          { q:"Which singer's 1969 chartbuster was filmed with a man in an open jeep serenading a woman reading on a toy train in the hills, asking when his dream woman will finally appear?", a:"Kishore Kumar", e:"The song is 'Mere Sapnon Ki Rani' from Aradhana, composed by S. D. Burman." },
-          { q:"Which singer's haunting 1964 song from a suspense film pleads for an embrace because the narrator cannot be sure such a night will ever come again?", a:"Lata Mangeshkar", e:"The song is 'Lag Ja Gale' from Woh Kaun Thi?, composed by Madan Mohan." },
-          { q:"Which singer's 1998 song was filmed with dancers atop a moving steam train in the Nilgiri hills, with words inspired by a Sufi poem from Punjab?", a:"Sukhwinder Singh", e:"The song is 'Chaiyya Chaiyya' from Dil Se.., composed by A. R. Rahman with lyrics by Gulzar." },
-          { q:"Which singer's 2003 title track urges listeners to live each day fully because tomorrow is never guaranteed?", a:"Sonu Nigam", e:"The song is 'Kal Ho Naa Ho,' with music by Shankar-Ehsaan-Loy and lyrics by Javed Akhtar." },
-          { q:"Which singer's 2013 ballad, from a film about a troubled musician and a young aspiring singer, declares that the beloved has become the narrator's whole reason for living?", a:"Arijit Singh", e:"The song is 'Tum Hi Ho,' from Aashiqui 2, which made him a household name." }
+          { q:"Which scientist, nicknamed the Missile Man, led the development of India's SLV-III satellite launcher and later served as the country's 11th President?", a:"A. P. J. Abdul Kalam", e:"He wrote the autobiography Wings of Fire." },
+          { q:"Which mission's lander, Vikram, touched down near the lunar south pole on 23 August 2023, making India the fourth country to soft-land on the Moon?", a:"Chandrayaan-3", e:"Its rover was named Pragyan." },
+          { q:"Which satellite, India's first, named after a fifth-century mathematician-astronomer, was launched on 19 April 1975 aboard a Soviet rocket?", a:"Aryabhata", e:"It was built by ISRO and launched from Kapustin Yar." },
+          { q:"Which physicist's 1924 paper on the statistics of light quanta, sent to Einstein, gave a name to a whole family of particles?", a:"Satyendra Nath Bose", e:"The particles are called bosons." },
+          { q:"Which scientist invented the crescograph to measure plant growth and demonstrated radio waves at Kolkata's Town Hall in the 1890s?", a:"Jagadish Chandra Bose", e:"He founded the Bose Institute in Kolkata in 1917." }
         ]
       ]
     }
