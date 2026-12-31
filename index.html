@@ -1,4 +1,6 @@
-<title>Quiz Dashboard</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloop Quiz</title>
 <style>
   /* Deliberately single-theme: a dark broadcast "stage" is the concept,
      not a light/dark toggle target - kept legible either way via high contrast. */
@@ -513,6 +515,36 @@
     box-shadow: 0 0 0 2px rgba(0,0,0,0.25) inset;
   }
 
+  .team-row{
+    border: 1px solid rgba(251,242,217,0.16);
+    border-left: 4px solid var(--row-color);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .team-row-head{ display:flex; gap:8px; margin-bottom:8px; }
+  .team-row input[type="text"]{
+    flex:1;
+    min-width:0;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--card-cream);
+    background: rgba(251,242,217,0.06);
+    border: 1px solid rgba(251,242,217,0.2);
+    border-radius: 8px;
+    padding: 8px 12px;
+  }
+  .team-row input[type="text"]:focus{ outline: 2px solid var(--marquee-gold); border-color: transparent; }
+  .team-row textarea{ width:100%; box-sizing:border-box; min-height:44px; }
+  .setup-tools{ display:flex; gap:10px; flex-wrap:wrap; }
+  .setup-error{ color:#ffcfc9; font-size:13px; margin:12px 0 0; }
+  .rules-list{ margin:0; padding-left:20px; color: var(--card-cream); font-size:14.5px; line-height:1.55; }
+  .rules-list li{ margin-bottom:8px; }
+  .accept-row{ display:flex; gap:10px; align-items:flex-start; margin-top:14px; color: var(--card-cream); font-size:14px; cursor:pointer; }
+  .accept-row input{ width:18px; height:18px; margin:1px 0 0; accent-color: var(--marquee-gold); }
+  button:disabled{ opacity:0.4; cursor:not-allowed; }
+
   .empty-hint{
     font-size: 13px;
     color: rgba(251,242,217,0.45);
@@ -540,7 +572,8 @@
   <div class="turn-banner" id="turnBanner"></div>
 
   <div class="controls">
-    <button id="setupTeamsBtn" type="button">🎲 Setup teams</button>
+    <button id="setupTeamsBtn" type="button">👥 Edit teams</button>
+    <button id="rulesBtn" type="button">📜 Rules</button>
     <button id="addTopicBtn" type="button">+ Add topic</button>
     <button id="removeTopicBtn" type="button" class="ghost">− Remove topic</button>
     <span class="spacer"></span>
@@ -565,217 +598,227 @@
 
 <script>
 (function(){
-  var STORAGE_KEY = 'quiz-dashboard-state-v23';
+  var STORAGE_KEY = 'quiz-dashboard-state-v24';
   var DEFAULT_POINTS = [10,20,30,40,50];
   var MIN_TOPICS = 3, MAX_TOPICS = 6;
   var TEAM_LETTERS = ['a','b','c','d','e','f'];
-  var DEFAULT_PLAYERS = ["Robin","Ananya","Atul","Amol","Sherl","Kittu","Shijan","Tanu","Samarth"];
+  var MIN_TEAMS = 2, MAX_TEAMS = 6;
+  var RULES = [
+    'Teams take turns picking a tile. Team 1 starts, and the turn passes on after every tile, whoever scores.',
+    'The team on turn answers first. Talk it over, then give one final answer.',
+    'A correct answer earns the points on the tile, from 10 to 50.',
+    'If the team on turn misses, there is no penalty and the question opens to the other teams.',
+    'Another team that answers correctly takes the points. If it answers wrongly, it loses the same points.',
+    'No phones, search engines or outside help.',
+    'The quizmaster reads the questions, and the quizmaster\'s decision is final.',
+    'There are five rounds of 25 questions. Scores carry over, and the highest total at the end wins.'
+  ];
 
   function teamLetter(idx){ return TEAM_LETTERS[idx] || 'a'; }
 
   var ROUNDS = [
     {
       title: 'ROUND 1',
-      topics: ["Indian History","Bollywood Trivia","Guess the Brand","Guess the Movie","Indian Sports"],
+      topics: ["Guess the Actor", "Sports Trivia", "Origins of English Words", "Tech Trivia", "Trade Trivia"],
       questions: [
         [
-          { q:"Which nationwide campaign of 1920 to 1922 did Gandhi call off after the violence at Chauri Chaura?", a:"The Non-Cooperation Movement", e:"At Chauri Chaura in February 1922, a crowd set fire to a police station and more than 20 policemen died." },
-          { q:"Which Mughal emperor, a keen naturalist who described birds and animals in his memoirs, is said to have hung a 'chain of justice' with bells at Agra Fort for petitioners to ring?", a:"Jahangir", e:"His memoir is the Tuzuk-i-Jahangiri. His wife Nur Jahan was one of the most powerful women of the Mughal court." },
-          { q:"Which Vijayanagara emperor wrote the Telugu poem Amuktamalyada, and kept eight great poets, the Ashtadiggajas, at his court?", a:"Krishnadevaraya", e:"He ruled from 1509 to 1529, when the empire was at its height." },
-          { q:"Which Ahom general defeated a much larger Mughal force on the Brahmaputra at the Battle of Saraighat in 1671?", a:"Lachit Borphukan", e:"The award for the best cadet at the National Defence Academy is named after him." },
-          { q:"Which ancient Buddhist university in Bihar, founded by the Pala king Dharmapala around 800 CE, was a great rival of Nalanda?", a:"Vikramashila", e:"Its scholar Atisha travelled to Tibet and helped revive Buddhism there." }
+          {q:"Before films, this star worked as a bus conductor with the Bangalore Transport Service.", a:"Rajinikanth", e:"The ticket-flicking style from those days became part of the screen persona."},
+          {q:"Before becoming a leading man, this actor trained in martial arts in Bangkok and earned a living there as a chef and waiter.", a:"Akshay Kumar", e:"The training led to a run of action films in the 1990s, starting with the Khiladi series."},
+          {q:"A chemistry graduate, this actor worked as a chemist and then as a watchman while chasing a career on stage.", a:"Nawazuddin Siddiqui", e:"After the National School of Drama came years of tiny roles before Gangs of Wasseypur."},
+          {q:"This actor waited tables at the Taj Mahal Palace hotel, then ran the family wafer shop and worked as a photographer before films.", a:"Boman Irani", e:"The big break in Hindi cinema came after the age of 40, with Munna Bhai M.B.B.S."},
+          {q:"While doing theatre in Patna, this actor worked nights in the kitchen of a five-star hotel.", a:"Pankaj Tripathi", e:"Years of small parts came before Gangs of Wasseypur, Newton and Mirzapur."}
         ],
         [
-          { q:"Which 1998 Karan Johar debut features a summer camp, a basketball-loving college girl and a hero named Rahul?", a:"Kuch Kuch Hota Hai", e:"It swept the Filmfare Awards, winning in all four acting categories." },
-          { q:"Which 2019 film, about a young rapper from Mumbai's Dharavi, was India's official entry for the Oscars?", a:"Gully Boy", e:"Zoya Akhtar directed it. It was inspired by the real Mumbai rappers Naezy and Divine." },
-          { q:"In which 1968 comedy does Kishore Kumar's character secretly sing for a tongue-tied Sunil Dutt, so that he can win over the girl next door?", a:"Padosan", e:"Mehmood plays the rival, a South Indian music teacher, and Saira Banu plays the neighbour." },
-          { q:"Which director made Ankur (1974), and then Manthan (1976), a film paid for by about 500,000 dairy farmers who gave Rs 2 each?", a:"Shyam Benegal", e:"He is one of the founders of India's parallel cinema movement." },
-          { q:"Which 1959 film, India's first in CinemaScope, flopped so badly that its director never officially directed another film?", a:"Kaagaz Ke Phool", e:"Guru Dutt directed and starred in it. It is now regarded as a classic." }
+          {q:"Which sprinter was given the nickname \"The Flying Sikh\" after a race in Pakistan?", a:"Milkha Singh", e:"Pakistan's President Ayub Khan is credited with the nickname, in 1960."},
+          {q:"Who became the first Indian woman to win an Olympic medal, at Sydney in 2000?", a:"Karnam Malleswari", e:"The medal was a bronze in weightlifting."},
+          {q:"Who scored five goals in the 1952 Olympic men's hockey final, a record for that match?", a:"Balbir Singh Sr", e:"India beat the Netherlands 6-1 in Helsinki."},
+          {q:"In 1959, who became the first Asian woman to swim across the English Channel?", a:"Arati Saha", e:"Saha received the Padma Shri the following year."},
+          {q:"Who became India's first world champion in billiards, winning the amateur title in 1958?", a:"Wilson Jones", e:"Jones won the world title again in 1964."}
         ],
         [
-          { q:"Which brand's tagline is 'Dimag ki batti jala de'?", a:"Mentos", e:"The ads show someone solving a tricky situation with a sudden bright idea after eating one." },
-          { q:"Which brand's tagline is 'Pehle istemal karein, phir vishwas karein'?", a:"Ghari detergent", e:"It is made by Kanpur-based RSPL, and grew into one of India's best-selling detergents." },
-          { q:"Which brand's tagline is 'Hum hai na'?", a:"ICICI Bank", e:"The line was meant to reassure customers that the bank would always be there for them." },
-          { q:"Which brand's tagline is 'Tan ki shakti, mann ki shakti'?", a:"Bournvita", e:"The malt drink was first made by Cadbury in England in the 1930s." },
-          { q:"Which brand's tagline was 'The Zing Thing'?", a:"Gold Spot", e:"The orange drink was made by Parle and sold to Coca-Cola in 1993, which later phased it out." }
+          {q:"Which English word for a dense tropical forest comes from a term that originally meant dry, open land?", a:"Jungle", e:"Sanskrit \"jangala\" meant arid ground; Hindi \"jangal\" came to mean wild growth."},
+          {q:"Which English word for loose sleepwear joins two Hindustani words for \"leg\" and \"clothing\"?", a:"Pyjamas", e:"The words are \"pai\" and \"jama\"."},
+          {q:"Which work garment is named after a coarse cloth once sold at Dongri in Bombay?", a:"Dungarees", e:"The cloth was used by sailors and labourers long before it became fashion."},
+          {q:"Which word for a cigar with both ends cut open comes from a Tamil word meaning \"a roll\"?", a:"Cheroot", e:"The Tamil source is \"curuttu\"."},
+          {q:"Which British soldiers' slang word for home comes from the Hindustani for \"foreign\"?", a:"Blighty", e:"The source is \"vilayati\"."}
         ],
         [
-          { q:"Which film features the dialogue 'Keh diya na, bas keh diya'?", a:"Kabhi Khushi Kabhie Gham", e:"Amitabh Bachchan says it as the stern patriarch Yashvardhan Raichand." },
-          { q:"Which film features the dialogue 'Main apni favourite hoon'?", a:"Jab We Met", e:"Kareena Kapoor says it as the chatty, carefree Geet." },
-          { q:"Which film features the dialogue 'Uthala le re baba'?", a:"Hera Pheri", e:"Paresh Rawal says it as the hapless landlord Baburao Ganpatrao Apte." },
-          { q:"Which film features the dialogue 'Parampara, pratishtha, anushasan'?", a:"Mohabbatein", e:"Amitabh Bachchan says it as Narayan Shankar, the strict principal of Gurukul." },
-          { q:"Which film features the dialogue 'Dosti ka ek usool hai madam: no sorry, no thank you'?", a:"Maine Pyar Kiya", e:"Salman Khan says it as Prem, in Sooraj Barjatya's 1989 debut film." }
+          {q:"Which Hyderabad-born engineer became the third chief executive of Microsoft in 2014?", a:"Satya Nadella", e:"Nadella studied at Manipal and joined the company in 1992."},
+          {q:"Which Noida company began as a mobile recharge website and became a household name for QR codes after demonetisation?", a:"Paytm", e:"Vijay Shekhar Sharma founded its parent, One97 Communications."},
+          {q:"Which IT giant began life in 1945 as a maker of vegetable oil?", a:"Wipro", e:"The name came from Western India Vegetable Products."},
+          {q:"Which engineer, an adviser to Rajiv Gandhi, set up C-DOT and is linked with the spread of yellow STD booths?", a:"Sam Pitroda", e:"Pitroda holds many patents in telecom."},
+          {q:"Which Moga-born physicist is widely called the \"father of fibre optics\"?", a:"Narinder Singh Kapany", e:"Kapany coined the term \"fibre optics\" and was awarded the Padma Vibhushan after death."}
         ],
         [
-          { q:"Which weightlifter won India's first medal of the Tokyo 2020 Olympics, a silver, on the very first day of competition?", a:"Mirabai Chanu", e:"She lifted a total of 202 kg in the women's 49 kg category." },
-          { q:"Which hockey goalkeeper, nicknamed 'the Wall', retired after winning a second straight Olympic bronze at Paris 2024?", a:"P. R. Sreejesh", e:"He then became coach of the Indian junior men's team." },
-          { q:"Which bowler bowled the last over of the 2007 T20 World Cup final, ending it when Misbah-ul-Haq was caught at short fine leg?", a:"Joginder Sharma", e:"Sreesanth took the catch, and India beat Pakistan by five runs in Johannesburg." },
-          { q:"Which shooter won India's first individual Olympic silver, in double trap at Athens 2004, and later became a Union minister?", a:"Rajyavardhan Singh Rathore", e:"He was an army officer when he won the medal." },
-          { q:"Which wrestler won independent India's first individual Olympic medal, a bronze at Helsinki 1952?", a:"K. D. Jadhav (Khashaba Dadasaheb Jadhav)", e:"His college principal is said to have mortgaged his own house to help pay for the trip." }
+          {q:"Which Malabar spice was so valued by Roman and later European traders that it was called \"black gold\"?", a:"Pepper", e:"The search for a sea route to it drew Europeans to Kerala."},
+          {q:"Which Harappan site in Gujarat has what is widely regarded as one of the world's earliest dockyards?", a:"Lothal", e:"Beads and seals there point to trade with West Asia."},
+          {q:"Which dye crop, forced on Champaran farmers by European planters, led to Gandhi's first satyagraha in India?", a:"Indigo", e:"The Champaran movement took place in 1917."},
+          {q:"Which lost Kerala port, famous for its Roman pepper trade, faded after the great Periyar flood of 1341?", a:"Muziris", e:"Excavations at Pattanam are linked to it."},
+          {q:"What is the name of the traditional Indian written order used by merchants to move money, an early form of bill of exchange?", a:"Hundi", e:"Marwari and Gujarati banking houses used it across huge distances."}
         ]
       ]
     },
     {
       title: 'ROUND 2',
-      topics: ["Hindi Music","Indian Culture & Food","Who is X","Indian Mythology","Women of India"],
+      topics: ["Guess the Movie", "Guess the Singer", "Cricket Records", "Who is X", "Cars & Racing"],
       questions: [
         [
-          { q:"Which ghazal singer released the hit album The Unforgettables in 1976 with his wife Chitra?", a:"Jagjit Singh", e:"He helped bring the ghazal to a wide modern audience and was awarded the Padma Bhushan." },
-          { q:"Which lyricist, who served in the navy and the army before films, wrote the songs for Aradhana, Sholay and Dilwale Dulhania Le Jayenge?", a:"Anand Bakshi", e:"He wrote thousands of songs over a career of more than four decades." },
-          { q:"Which composer duo's soundtrack for Aashiqui (1990) became one of the best-selling Hindi film albums ever?", a:"Nadeem-Shravan", e:"The pair dominated Hindi film music through the 1990s." },
-          { q:"Which composer, who served briefly in the army, is celebrated as the master of the film ghazal, and won his only National Award for Dastak (1970)?", a:"Madan Mohan", e:"Lata Mangeshkar sang many of his best-known songs." },
-          { q:"Which singer met her future husband, the director of Pyaasa, while recording for his film Baazi in 1951?", a:"Geeta Dutt", e:"She sang many of the songs in her husband's films, including Pyaasa and Kaagaz Ke Phool." }
+          {q:"Which film features the dialogue \"Mogambo khush hua\"?", a:"Mr. India", e:"Shekhar Kapur directed the 1987 film."},
+          {q:"Which film features the dialogue \"Mhari chhoriyan chhoron se kam hain ke?\"", a:"Dangal", e:"Aamir Khan plays wrestling coach Mahavir Singh Phogat."},
+          {q:"Which film features the dialogue \"Moochhein ho toh Nathulal ji jaisi, warna na ho\"?", a:"Sharaabi", e:"Mukri played Nathulal opposite Amitabh Bachchan."},
+          {q:"Which film features the dialogue \"Jinke apne ghar sheeshe ke hon, woh doosron par patthar nahi phenka karte\"?", a:"Waqt", e:"Raaj Kumar delivers it to Chinoy Seth in Yash Chopra's 1965 film."},
+          {q:"Which film features the dialogue \"Saala yeh dukh kaahe khatam nahi hota be\"?", a:"Masaan", e:"Neeraj Ghaywan's debut won two prizes at Cannes in 2015."}
         ],
         [
-          { q:"Which Assamese festival in mid-April marks the new year with dancing to the dhol and the pepa, a buffalo-horn pipe?", a:"Bihu (Bohag Bihu)", e:"Assam celebrates three such festivals a year. The April one is also called Rongali." },
-          { q:"Which Gujarati snack is made by steaming a fermented gram-flour batter until it is soft and spongy?", a:"Dhokla", e:"It is usually finished with mustard seeds, curry leaves and green chillies." },
-          { q:"Which classical dance-drama of Kerala uses green face make-up, called pacha, for noble heroes?", a:"Kathakali", e:"Performances traditionally ran through the night, by the light of a large oil lamp." },
-          { q:"Which tie-dye craft of Gujarat and Rajasthan creates dotted patterns by tying thousands of tiny knots in the cloth before dyeing?", a:"Bandhani", e:"The name comes from the Sanskrit 'bandh', to tie." },
-          { q:"Which slow-cooked dish of meat, wheat and lentils, eaten in Hyderabad during Ramzan, was the first Indian meat product to get a GI tag?", a:"Haleem", e:"It received the GI tag in 2010." }
+          {q:"Who became the first Punjabi singer to perform at the Coachella festival, in 2023?", a:"Diljit Dosanjh", e:"Dosanjh also has a successful acting career, including Amar Singh Chamkila."},
+          {q:"As a young teenager, who won the first season of the TV singing contest \"Meri Awaz Suno\"?", a:"Sunidhi Chauhan", e:"The breakthrough film song followed with Mast in 1999."},
+          {q:"Which singer is famous for once recording 21 Kannada songs in a single day?", a:"S. P. Balasubrahmanyam", e:"The career ran to tens of thousands of songs in many languages."},
+          {q:"A keen wrestler in youth, who was trained in music by a blind uncle, K. C. Dey?", a:"Manna Dey", e:"Classical skill made this voice a favourite for difficult compositions."},
+          {q:"Which velvet-voiced ghazal singer also recorded Bengali songs under the name Tapan Kumar?", a:"Talat Mahmood", e:"The slight quiver in the voice became a trademark."}
         ],
         [
-          { q:"X co-founded Infosys in 1981 with six colleagues, using Rs 10,000 borrowed from his wife. Who is X?", a:"N. R. Narayana Murthy", e:"His wife is the author and philanthropist Sudha Murty." },
-          { q:"X is a network of lunchbox carriers in Mumbai, praised for their delivery record and visited by Prince Charles in 2003. What is X?", a:"The dabbawalas (of Mumbai)", e:"Their colour and number codes let mostly unschooled workers deliver about 200,000 lunches a day." },
-          { q:"X built the Konkan Railway and the Delhi Metro and is nicknamed the 'Metro Man'. Who is X?", a:"E. Sreedharan", e:"He was awarded the Padma Vibhushan in 2008." },
-          { q:"X is a Ladakhi engineer and educator who builds 'ice stupas' to store winter water, and is said to have inspired a character in 3 Idiots. Who is X?", a:"Sonam Wangchuk", e:"He founded SECMOL, a school that takes in students who failed the state exams." },
-          { q:"X shared the 2014 Nobel Peace Prize and founded Bachpan Bachao Andolan to rescue child labourers. Who is X?", a:"Kailash Satyarthi", e:"He shared the prize with Malala Yousafzai." }
+          {q:"Who scored a 50th one-day international century at the Wankhede in 2023, passing Sachin Tendulkar's tally?", a:"Virat Kohli", e:"It came in the World Cup semi-final against New Zealand."},
+          {q:"Which Indian bowler took all ten wickets in a Test innings against Pakistan in 1999?", a:"Anil Kumble", e:"The figures at Delhi were 10 for 74."},
+          {q:"Who took a hat-trick in the very first over of a Test match, at Karachi in 2006?", a:"Irfan Pathan", e:"The victims were Salman Butt, Younis Khan and Mohammad Yousuf."},
+          {q:"Who scored a century in each of his first three Test matches?", a:"Mohammad Azharuddin", e:"All three came against England in 1984-85."},
+          {q:"Who scored India's first ever Test double century, against New Zealand in 1955?", a:"Polly Umrigar", e:"Umrigar made 223 in Hyderabad."}
         ],
         [
-          { q:"Which giant brother of Ravana slept for six months at a stretch because he asked for the wrong boon by a slip of the tongue?", a:"Kumbhakarna", e:"He meant to ask for Indra's throne (Indrasana) but asked for eternal sleep (Nidrasana)." },
-          { q:"Which Pandava won Draupadi's hand by hitting a revolving fish's eye while looking only at its reflection?", a:"Arjuna", e:"His bow was called Gandiva, and Krishna was his charioteer at Kurukshetra." },
-          { q:"Which uncle of the Kauravas, a master of loaded dice, won the game that sent the Pandavas into exile?", a:"Shakuni", e:"He was the brother of Gandhari and the prince of Gandhara." },
-          { q:"Which woman waited years in the forest for Rama, then offered him berries she had tasted first to make sure they were sweet?", a:"Shabari", e:"Rama accepted the tasted berries, and the story is told as an example of pure devotion." },
-          { q:"Which king brought the river Ganga down from heaven through years of penance, to free the souls of his ancestors?", a:"Bhagiratha", e:"A very difficult effort is still called a 'Bhagirath prayas' after him." }
+          {q:"X was India's first Field Marshal, led the army in the 1971 war and was nicknamed \"Bahadur\". Who is X?", a:"Sam Manekshaw", e:"The Field Marshal rank was conferred in 1973."},
+          {q:"X drew a silent, puzzled everyman for decades, and X's brother created the town of Malgudi. Who is X?", a:"R. K. Laxman", e:"The Common Man appeared in The Times of India for about half a century."},
+          {q:"X, a school dropout from Coimbatore, tested a homemade sanitary pad on himself and built a low-cost machine to make them. Who is X?", a:"Arunachalam Muruganantham", e:"The film Pad Man was inspired by this story."},
+          {q:"X spent decades planting a forest on a barren sandbar of the Brahmaputra and is called the \"Forest Man of India\". Who is X?", a:"Jadav Payeng", e:"The forest now shelters elephants, rhinos and tigers."},
+          {q:"X, a mathematics-trained civil servant, ran India's first general election and later helped Sudan hold its first. Who is X?", a:"Sukumar Sen", e:"Sen was India's first Chief Election Commissioner."}
         ],
         [
-          { q:"Which Carnatic singer became the first musician to receive the Bharat Ratna, in 1998, and sang at the UN General Assembly in 1966?", a:"M. S. Subbulakshmi", e:"She also acted in films, including Meera (1945)." },
-          { q:"Which leader, later known for helping stranded Indians abroad via Twitter as external affairs minister, was Delhi's first woman chief minister?", a:"Sushma Swaraj", e:"She was chief minister of Delhi for a few weeks in 1998." },
-          { q:"Which dancer founded the Kalakshetra academy in Chennai and was the first woman nominated to the Rajya Sabha?", a:"Rukmini Devi Arundale", e:"She helped bring Bharatanatyam back to respectability in the 1930s." },
-          { q:"Which freedom fighter, aged 22, ran a secret radio station called Congress Radio during the Quit India Movement?", a:"Usha Mehta", e:"It broadcast for a few months in 1942 before the police found it, and she was jailed." },
-          { q:"Which Naga leader led a revolt against British rule as a teenager and was given a royal title by Nehru?", a:"Rani Gaidinliu", e:"She was arrested in 1932, aged 16, and was only released after independence." }
+          {q:"Which car's first keys were handed to Harpal Singh by Indira Gandhi in December 1983?", a:"Maruti 800", e:"It put car ownership within reach of millions of families."},
+          {q:"Which car, based on the Morris Oxford, rolled out of a factory at Uttarpara for over five decades?", a:"Hindustan Ambassador", e:"Production stopped in 2014."},
+          {q:"Which Formula One team, co-owned by Vijay Mallya, first raced in 2008 after a takeover of Spyker?", a:"Force India", e:"The team later became Racing Point and then Aston Martin."},
+          {q:"Who became the second Indian to race in Formula One, joining the HRT team in 2010?", a:"Karun Chandhok", e:"Chandhok is now a well-known broadcaster."},
+          {q:"Which rally driver became the first motorsport athlete to receive the Arjuna Award, in 2019?", a:"Gaurav Gill", e:"Gill won the Asia-Pacific Rally Championship three times."}
         ]
       ]
     },
     {
       title: 'ROUND 3',
-      topics: ["Indian History","Bollywood Trivia","Origins of English Words","Indian Geography & Monuments","Indian Science & Space"],
+      topics: ["Guess the Actor", "Guess the Movie", "Sports Trivia", "Tech Trivia", "Cars & Racing"],
       questions: [
         [
-          { q:"Which 1919 law, allowing detention without trial, sparked Gandhi's first nationwide satyagraha?", a:"The Rowlatt Act", e:"Protests against it in Amritsar led up to the Jallianwala Bagh massacre." },
-          { q:"Which Maratha Peshwa, a cavalry general said never to have lost a battle, carried Maratha power into north India in the 1720s and 1730s?", a:"Baji Rao I", e:"His love story with Mastani was filmed by Sanjay Leela Bhansali in 2015." },
-          { q:"Which Kakatiya queen ruled from Warangal in the 13th century, and is thought to be the ruler Marco Polo praised?", a:"Rudrama Devi", e:"She ruled in the name of a man, and is often shown in a king's dress." },
-          { q:"Which 1905 decision by Viceroy Lord Curzon set off the Swadeshi movement, and was reversed in 1911?", a:"The Partition of Bengal", e:"Protesters boycotted British goods and burned foreign cloth." },
-          { q:"Which Kushan emperor, a great patron of Buddhism, is often linked to the start of the Shaka era in 78 CE?", a:"Kanishka", e:"A headless statue of him was found at Mathura and is now in the Government Museum there." }
+          {q:"Born Muhammad Yusuf Khan in Peshawar, this actor helped run a canteen in Pune before entering films.", a:"Dilip Kumar", e:"Devika Rani of Bombay Talkies gave the newcomer a first role in Jwar Bhata (1944)."},
+          {q:"Before acting and singing on screen, this performer won the second season of the youth reality show Roadies.", a:"Ayushmann Khurrana", e:"The debut film, Vicky Donor, arrived in 2012."},
+          {q:"While studying in Australia, this actor drove taxis and washed cars, and is also a competitive show jumper.", a:"Randeep Hooda", e:"The first big role was in Monsoon Wedding."},
+          {q:"This actor spent around two decades as a clerk at the Employees' State Insurance Corporation before becoming a full-time screen villain.", a:"Amrish Puri", e:"Theatre with Satyadev Dubey ran alongside the government job."},
+          {q:"This actor worked in London as a Hindi broadcaster for the BBC during the Second World War before returning to films.", a:"Balraj Sahni", e:"Do Bigha Zamin and Garm Hava are among the finest performances."}
         ],
         [
-          { q:"Which 2002 Sanjay Leela Bhansali epic, then the most expensive Hindi film ever made, was given a special screening at Cannes?", a:"Devdas", e:"It is based on Sarat Chandra Chattopadhyay's 1917 novel." },
-          { q:"Which 1953 Bimal Roy film, about a farmer who pulls a rickshaw in Calcutta to save his land, won the very first Filmfare award for Best Film?", a:"Do Bigha Zamin", e:"It also won a prize at the 1954 Cannes Film Festival." },
-          { q:"Which choreographer, known as 'Masterji', won three National Awards and choreographed more than 2,000 songs?", a:"Saroj Khan", e:"Her National Awards were for Devdas, the Tamil film Shringaram, and Jab We Met." },
-          { q:"Which choreographer made her directing debut with Main Hoon Na (2004)?", a:"Farah Khan", e:"She had choreographed hundreds of film songs before moving into directing." },
-          { q:"Which film-maker directed Do Aankhen Barah Haath (1957), about a jailer reforming six convicts, and played the jailer himself?", a:"V. Shantaram", e:"The film won the Silver Bear at the Berlin Film Festival." }
+          {q:"Which film features the dialogue \"Jhukega nahi saala\"?", a:"Pushpa: The Rise", e:"Allu Arjun won the National Film Award for Best Actor for it."},
+          {q:"Which film features the dialogue \"Teja main hoon, mark idhar hai\"?", a:"Andaz Apna Apna", e:"Paresh Rawal plays twins in Rajkumar Santoshi's comedy."},
+          {q:"Which film features the dialogue \"Vijay Dinanath Chauhan, poora naam\"?", a:"Agneepath", e:"Amitabh Bachchan won a National Award for the 1990 original."},
+          {q:"Which film features the dialogue \"I can talk English, I can walk English\"?", a:"Namak Halaal", e:"Amitabh Bachchan's cricket commentary speech in it is just as famous."},
+          {q:"Which film features the dialogue \"Yeh mazdoor ka haath hai\"?", a:"Ghatak", e:"Sunny Deol faces Danny Denzongpa's Katya in the 1996 film."}
         ],
         [
-          { q:"Which English word for a spicy relish comes from the Hindi 'chatni', linked to 'chaatna', to lick?", a:"Chutney", e:"It entered English in the early 1800s." },
-          { q:"Which English word for a spiced dish with sauce probably comes from the Tamil 'kari', a sauce or relish?", a:"Curry", e:"The Portuguese picked the word up in south India and passed it to English." },
-          { q:"Which English word for a hard tropical timber comes from the Malayalam 'tekku'?", a:"Teak", e:"It reached English through the Portuguese 'teca'." },
-          { q:"Which English name for an Australian marsupial comes from the Telugu 'pandikokku', meaning 'pig-rat'?", a:"Bandicoot", e:"The name was first used for a large Indian rat and later given to the Australian animal." },
-          { q:"Which English word for glazed, printed cotton comes from the Hindi 'chhint', meaning spotted or sprinkled?", a:"Chintz", e:"In the 1700s, imports of it were so popular that Britain banned them to protect its own weavers." }
+          {q:"Who became the youngest undisputed world chess champion by beating Ding Liren in December 2024?", a:"D. Gukesh", e:"Gukesh was 18 when the match was won in Singapore."},
+          {q:"At the Paris Olympics, who became the first Indian woman to win two medals at a single Games?", a:"Manu Bhaker", e:"Both were bronze medals in pistol shooting."},
+          {q:"Which footballer signed for Kansas City in Major League Soccer in 2010 and later passed 90 international goals?", a:"Sunil Chhetri", e:"Chhetri retired from international football in 2024 and later returned for a short spell."},
+          {q:"Who won India's first ever medal at the World Athletics Championships, with a long jump bronze in 2003?", a:"Anju Bobby George", e:"The medal came in Paris."},
+          {q:"Who became the first Indian to win two Paralympic gold medals, both in the javelin?", a:"Devendra Jhajharia", e:"The golds came in Athens 2004 and Rio 2016."}
         ],
         [
-          { q:"Which white marble monument in Kolkata, built in honour of a British queen and opened in 1921, is now a museum?", a:"The Victoria Memorial", e:"It was the idea of Lord Curzon, and stands in 64 acres of gardens." },
-          { q:"Which Assam national park is home to about two-thirds of the world's greater one-horned rhinos?", a:"Kaziranga", e:"It is a UNESCO World Heritage Site and also has one of the highest tiger densities in India." },
-          { q:"Which tomb of Mohammed Adil Shah in Bijapur has one of the largest domes in the world and a whispering gallery?", a:"Gol Gumbaz", e:"A whisper on one side of the gallery can be heard clearly on the other." },
-          { q:"Which Manipur water body is famous for floating islands of vegetation called phumdis, and the world's only floating national park?", a:"Loktak Lake", e:"The park is Keibul Lamjao, home of the endangered sangai deer." },
-          { q:"Which Madhya Pradesh rock shelters hold some of India's oldest cave paintings, thought to be more than 10,000 years old?", a:"Bhimbetka", e:"It was discovered by archaeologist V. S. Wakankar in 1957 and is a UNESCO World Heritage Site." }
+          {q:"Which instant system, launched by NPCI in 2016, moves money between bank accounts using a virtual address?", a:"UPI (Unified Payments Interface)", e:"It now handles billions of transactions a month."},
+          {q:"Which food delivery company started out as Foodiebay, a site listing restaurant menus?", a:"Zomato", e:"Deepinder Goyal and Pankaj Chaddah started it in 2008."},
+          {q:"Which RFID sticker on windscreens lets vehicles pay highway charges without stopping?", a:"FASTag", e:"It became mandatory for four-wheelers at national highway plazas in 2021."},
+          {q:"Which Indian-born engineer at Intel is one of the key inventors of the USB standard?", a:"Ajay Bhatt", e:"Intel made Bhatt something of a celebrity with a 2009 advertisement."},
+          {q:"What was the name of the first computer developed in India, commissioned at TIFR around 1960?", a:"TIFRAC", e:"Jawaharlal Nehru is said to have given it the name."}
         ],
         [
-          { q:"Which physicist, regarded as the father of India's space programme, founded the Physical Research Laboratory in Ahmedabad?", a:"Vikram Sarabhai", e:"The lander on Chandrayaan-2 and Chandrayaan-3 was named after him." },
-          { q:"Which Indian lunar mission of 2008 carried instruments that found evidence of water molecules on the Moon?", a:"Chandrayaan-1", e:"A NASA instrument on board, the Moon Mineralogy Mapper, made the key detection." },
-          { q:"Which Kerala fishing village was the site of India's first rocket launch in 1963, with rocket parts carried by bicycle?", a:"Thumba", e:"A local church was used as the first office and workshop." },
-          { q:"Which Indian-born scientist shared the 1968 Nobel Prize in Medicine for work on how the genetic code is read?", a:"Har Gobind Khorana", e:"He was born in Raipur, a village in present-day Pakistan." },
-          { q:"Which ancient physician's compendium describes surgical techniques including rebuilding a nose with a flap of skin from the cheek?", a:"Sushruta", e:"He is often called the father of surgery, and his work is the Sushruta Samhita." }
+          {q:"Which car was launched as the \"one lakh rupee\" car?", a:"Tata Nano", e:"Production moved from Singur to Sanand before launch."},
+          {q:"Which car, built under licence from Fiat, became the classic black and yellow taxi of Mumbai?", a:"Premier Padmini", e:"Drivers there often just called it the Fiat."},
+          {q:"Which pair of British marques did Tata Motors buy from Ford in 2008?", a:"Jaguar Land Rover", e:"The deal was worth about 2.3 billion dollars."},
+          {q:"Which tiny Bangalore-built electric car was sold in London as the G-Wiz?", a:"Reva", e:"Mahindra later bought the company."},
+          {q:"Who became the first Indian to finish the Dakar Rally, on a motorcycle in 2015?", a:"C. S. Santosh", e:"The rally was run in South America that year."}
         ]
       ]
     },
     {
       title: 'ROUND 4',
-      topics: ["Guess the Brand","Guess the Movie","Indian Sports","Hindi Music","Indian Culture & Food"],
+      topics: ["Guess the Singer", "Cricket Records", "Origins of English Words", "Who is X", "Trade Trivia"],
       questions: [
         [
-          { q:"Which brand's tagline is 'Life's Good'?", a:"LG", e:"The South Korean company's initials once stood for Lucky-Goldstar." },
-          { q:"Which brand's tagline is 'Hungry kya?'", a:"Domino's", e:"The line launched in India in 2011, and the company's Indian partner is Jubilant FoodWorks." },
-          { q:"Which brand's tagline is 'Jaago Re'?", a:"Tata Tea", e:"The campaign urged young Indians to wake up to social issues such as voting." },
-          { q:"Which brand's tagline is 'Thanda thanda cool cool'?", a:"Navratna (oil)", e:"Emami's cooling hair oil has been advertised by many film stars." },
-          { q:"Which brand's tagline was 'The world's local bank'?", a:"HSBC", e:"The bank's name comes from the Hongkong and Shanghai Banking Corporation." }
+          {q:"Which singer, known for Kanjeevaram saris and large bindis, began by performing in nightclubs with a deep, husky voice?", a:"Usha Uthup", e:"A nightclub in Calcutta was one of the famous early stages."},
+          {q:"Which son of the comedian Mehmood worked on an oil rig and bred horses before finding fame as a singer?", a:"Lucky Ali", e:"The album Sunoh made the name in 1996."},
+          {q:"Who has won the National Film Award for Best Male Playback Singer a record eight times?", a:"K. J. Yesudas", e:"The awards span Malayalam, Hindi and Telugu work."},
+          {q:"Which singing star of early talkies once earned a living as a typewriter salesman?", a:"K. L. Saigal", e:"Devdas (1935) made this performer a national sensation."},
+          {q:"Whose clear, ringing voice did composer O. P. Nayyar compare to a temple bell?", a:"Shamshad Begum", e:"Radio broadcasts from Lahore made the voice famous."}
         ],
         [
-          { q:"Which film features the dialogue 'How's the josh?'", a:"Uri: The Surgical Strike", e:"Vicky Kaushal says it as Major Vihaan Shergill, and it won him the National Award for Best Actor." },
-          { q:"Which film features the dialogue 'Tension lene ka nahi, sirf dene ka'?", a:"Munna Bhai M.B.B.S.", e:"Sanjay Dutt says it as Munna, a gangster who goes to medical college." },
-          { q:"Which film features the dialogue 'Don't underestimate the power of a common man'?", a:"Chennai Express", e:"Shah Rukh Khan says it as Rahul, in Rohit Shetty's 2013 film." },
-          { q:"Which film features the dialogue 'Ek baar jo maine commitment kar di'?", a:"Wanted", e:"Salman Khan says it as Radhe, in Prabhu Deva's 2009 film." },
-          { q:"Which film features the dialogue 'Rahul, naam toh suna hoga'?", a:"Dil To Pagal Hai", e:"Shah Rukh Khan says it as Rahul, in Yash Chopra's 1997 film." }
+          {q:"Who made 264 against Sri Lanka at Eden Gardens in 2014, then a world record in one-day internationals?", a:"Rohit Sharma", e:"The innings included 33 fours."},
+          {q:"Who hit an unbeaten 171 against Australia in the 2017 Women's World Cup semi-final?", a:"Harmanpreet Kaur", e:"It came from just 115 balls."},
+          {q:"Who turned a maiden Test century into an unbeaten 303 against England at Chennai in 2016?", a:"Karun Nair", e:"It was only Nair's third Test."},
+          {q:"Who took the first hat-trick in World Cup history, against New Zealand in 1987?", a:"Chetan Sharma", e:"All three batters were bowled."},
+          {q:"Who was the first Indian to score a century in both innings of a Test, at Adelaide in 1948?", a:"Vijay Hazare", e:"Hazare made 116 and 145."}
         ],
         [
-          { q:"Which spinner took India's first Test hat-trick, against Australia at Kolkata in 2001?", a:"Harbhajan Singh", e:"He took 32 wickets in that three-Test series, which India won 2-1." },
-          { q:"Which badminton player reached world No. 1 in men's singles in April 2018?", a:"Kidambi Srikanth", e:"He had won four Superseries titles in 2017." },
-          { q:"Which boxer won India's first Olympic boxing medal, a bronze at Beijing 2008?", a:"Vijender Singh", e:"He later turned professional and won the WBO Asia Pacific title." },
-          { q:"Which chess player became the youngest woman grandmaster in history at the time, aged 15, in 2002?", a:"Koneru Humpy", e:"She broke Judit Polgar's record, and later won the Women's World Rapid Championship twice." },
-          { q:"Which cricketer captained India in their first-ever Test, at Lord's in 1932?", a:"C. K. Nayudu", e:"He kept playing first-class cricket into his sixties." }
+          {q:"Which word for a rigid ring of glass or metal worn on the wrist comes from the Hindi \"bangri\"?", a:"Bangle", e:"The word entered English in the late 18th century."},
+          {q:"Which word for a small open boat comes from Hindi and Bengali river craft?", a:"Dinghy", e:"The source word is \"dingi\"."},
+          {q:"Which twin-hulled vessel takes its name from the Tamil for \"tied wood\"?", a:"Catamaran", e:"The Tamil is \"kattumaram\", logs lashed together."},
+          {q:"Which American word for sweets goes back through Persian and Arabic to a Sanskrit word for a piece of crystallised sugar?", a:"Candy", e:"The Sanskrit is \"khanda\", meaning a fragment or piece."},
+          {q:"Which snake-killing animal gets its English name from the Marathi \"mangus\"?", a:"Mongoose", e:"The \"goose\" ending is an English reshaping; the animal is no relation to the bird."}
         ],
         [
-          { q:"Which singer, who sang thousands of ad jingles before films, died after a concert in Kolkata in May 2022?", a:"KK (Krishnakumar Kunnath)", e:"He never had formal training in music, and sang in several Indian languages." },
-          { q:"Which singer won National Awards for Hum Hain Rahi Pyar Ke (1993) and Lagaan (2001)?", a:"Alka Yagnik", e:"In 2024 she revealed she had lost much of her hearing after a viral attack." },
-          { q:"Which composer won the National Award for Dev.D (2009), and later scored Udaan and Queen?", a:"Amit Trivedi", e:"His first film score was Aamir (2008)." },
-          { q:"Which Urdu poet and lyricist of Pyaasa and Kabhi Kabhie is said to have insisted on being paid one rupee more than Lata Mangeshkar?", a:"Sahir Ludhianvi", e:"He also pushed for lyricists to be credited on radio broadcasts." },
-          { q:"Which composer, famous for his horse-gallop rhythms, made hits with Asha Bhosle and Mohammed Rafi but never once recorded with Lata Mangeshkar?", a:"O. P. Nayyar", e:"Naya Daur (1957) won him the Filmfare Award for Best Music." }
+          {q:"X spent 22 years cutting a path through a hill with a hammer and chisel. Who is X?", a:"Dashrath Manjhi", e:"The road shortened the trip from the village in Bihar to the nearest town."},
+          {q:"X began as a small bhujia shop in Bikaner and became a snack empire sold around the world. What is X?", a:"Haldiram's", e:"Its roots go back to the 1930s."},
+          {q:"X arrived from Sialkot as a refugee, drove a tonga in Delhi and later became the turbaned face of a spice brand. Who is X?", a:"Dharampal Gulati", e:"Gulati appeared in MDH advertisements well into his nineties."},
+          {q:"X retired from government service and then began an 11-bed eye hospital in Madurai that grew into a global model. Who is X?", a:"Dr. G. Venkataswamy", e:"The Aravind hospitals were inspired partly by the efficiency of fast-food chains."},
+          {q:"X is an antiseptic cream in a green tube, made in Kolkata since 1929 as a swadeshi product. What is X?", a:"Boroline", e:"Its elephant logo is instantly recognised in Bengal."}
         ],
         [
-          { q:"Which Tamil harvest festival takes its name from a dish of rice boiled with milk and jaggery?", a:"Pongal", e:"The pot is allowed to boil over, as a sign of plenty." },
-          { q:"Which translucent sweet, made from ash gourd, is the famous treat of Agra?", a:"Petha", e:"A popular story links it to the kitchens of the Mughal court." },
-          { q:"Which tribal art of Maharashtra uses white rice-paste stick figures on mud walls?", a:"Warli art", e:"Jivya Soma Mashe made it known around the world and received the Padma Shri." },
-          { q:"Which Bihari dish of roasted wheat balls stuffed with sattu is served with a mash of roasted aubergine and potato?", a:"Litti chokha", e:"The wheat balls are traditionally roasted over cow-dung cakes or charcoal." },
-          { q:"Which Karnataka town's lacquered wooden toys, made from 'aale mara' (ivory wood), carry a GI tag?", a:"Channapatna", e:"It is known as the 'toy town' of Karnataka." }
+          {q:"Which Gujarat city cuts and polishes the great majority of the world's diamonds?", a:"Surat", e:"It is also a major centre for synthetic textiles."},
+          {q:"Which Tamil Nadu town is known as the knitwear capital of India?", a:"Tiruppur", e:"It exports T-shirts to major global labels."},
+          {q:"Which drug did the East India Company have grown in India and sold into China to pay for tea?", a:"Opium", e:"The trade led to two wars between Britain and China."},
+          {q:"Which \"golden fibre\" fed the mills of Calcutta and Dundee?", a:"Jute", e:"India remains the largest producer."},
+          {q:"Which site near Puducherry has yielded Roman amphorae and pottery, showing trade with the Mediterranean?", a:"Arikamedu", e:"Mortimer Wheeler excavated there in the 1940s."}
         ]
       ]
     },
     {
       title: 'ROUND 5',
-      topics: ["Who is X","Indian Mythology","Women of India","Indian Geography & Monuments","Indian Science & Space"],
+      topics: ["Guess the Actor", "Guess the Movie", "Cricket Records", "Who is X", "Tech Trivia"],
       questions: [
         [
-          { q:"X chaired India's biggest conglomerate from 1991 to 2012, championed the Rs 1 lakh Nano car and bought Jaguar Land Rover. Who is X?", a:"Ratan Tata", e:"He was awarded the Padma Vibhushan in 2008." },
-          { q:"X is an economist who won the 1998 Nobel Prize in Economics for work on welfare and famines, and was born in Santiniketan. Who is X?", a:"Amartya Sen", e:"Rabindranath Tagore is said to have chosen his first name, which means 'immortal'." },
-          { q:"X co-founded Infosys and became the first chairman of UIDAI, the body that built Aadhaar. Who is X?", a:"Nandan Nilekani", e:"He wrote the book Imagining India (2008)." },
-          { q:"X founded Sulabh International and championed low-cost pour-flush toilets to free people from manual scavenging. Who is X?", a:"Bindeshwar Pathak", e:"He also set up a Museum of Toilets in Delhi." },
-          { q:"X is the agricultural scientist called the father of India's Green Revolution, who championed high-yield wheat in the 1960s. Who is X?", a:"M. S. Swaminathan", e:"He was the first winner of the World Food Prize, in 1987." }
+          {q:"Before films, this actor worked for a shipping firm in Calcutta, and was reportedly rejected by All India Radio because of the voice.", a:"Amitabh Bachchan", e:"That baritone later narrated films and hosted Kaun Banega Crorepati."},
+          {q:"An architecture student turned model, this actor won Miss World before making a screen debut with a Tamil film.", a:"Aishwarya Rai", e:"The debut was Mani Ratnam's Iruvar in 1997."},
+          {q:"This actor was selected for the C. K. Nayudu cricket tournament for emerging players but could not raise the money to travel.", a:"Irrfan Khan", e:"Acting training at the National School of Drama followed."},
+          {q:"Known for crisp, drawn-out dialogue delivery, this actor first served as a sub-inspector in the Bombay police.", a:"Raaj Kumar", e:"The word \"Jaani\" became a signature on screen."},
+          {q:"Before films, this actor read the news on Bombay Doordarshan and was said to slip jeans under a sari to do it.", a:"Smita Patil", e:"National Awards followed for Bhumika and Chakra."}
         ],
         [
-          { q:"Which first avatar of Vishnu took the form of a fish to save Manu from the great flood?", a:"Matsya", e:"The fish grew bigger every time Manu moved it, until only the ocean could hold it." },
-          { q:"Which Kaurava mother blindfolded herself for life to share her husband's blindness?", a:"Gandhari", e:"Her husband was Dhritarashtra, the blind king of Hastinapura." },
-          { q:"Which mother of the Pandavas used a sage's mantra to summon gods, and had a son by Surya before her marriage?", a:"Kunti", e:"The mantra was given to her by the sage Durvasa." },
-          { q:"Which son of the Pandavas' teacher was cursed to wander the earth for thousands of years, after attacking the sleeping Pandava camp?", a:"Ashwatthama", e:"His father was Drona, and he was born with a jewel in his forehead." },
-          { q:"Which grandson of Bhima offered his own head to Krishna before the Kurukshetra war, and is worshipped as Khatu Shyam?", a:"Barbarika", e:"His temple at Khatu in Rajasthan draws huge crowds every year." }
+          {q:"Which film features the dialogue \"Bete ko haath lagane se pehle, baap se baat kar\"?", a:"Jawan", e:"Atlee directed the 2023 blockbuster."},
+          {q:"Which film features the dialogue \"Control, Uday, control\"?", a:"Welcome", e:"Nana Patekar plays the short-tempered Uday Shetty."},
+          {q:"Which film features the dialogue \"Beta, tumse na ho payega\"?", a:"Gangs of Wasseypur", e:"Tigmanshu Dhulia, as Ramadhir Singh, says it to his son."},
+          {q:"Which film features the dialogue \"Mujh par ek ehsaan karna, ki mujh par koi ehsaan na karna\"?", a:"Bodyguard", e:"Salman Khan plays Lovely Singh in the 2011 film."},
+          {q:"Which film features the dialogue \"Saara sheher mujhe loin ke naam se jaanta hai\"?", a:"Kalicharan", e:"Ajit says it in Subhash Ghai's first film as director."}
         ],
         [
-          { q:"Which Air Force officer became the first Indian woman to fly a fighter jet solo, in a MiG-21 in 2018?", a:"Avani Chaturvedi", e:"She was one of the first three women commissioned as fighter pilots in 2016." },
-          { q:"Which queen of Malwa rebuilt the Kashi Vishwanath temple in 1780 and ruled from Maheshwar?", a:"Ahilyabai Holkar", e:"She also built ghats, wells and rest houses across India." },
-          { q:"Which mountaineer, who lost a leg after being pushed from a moving train, became the first woman amputee to climb Everest, in 2013?", a:"Arunima Sinha", e:"She had been a national-level volleyball player before the attack." },
-          { q:"Which gymnast became the first Indian woman to compete in Olympic gymnastics, and finished fourth in the vault at Rio 2016?", a:"Dipa Karmakar", e:"She is one of very few gymnasts to land the risky Produnova vault." },
-          { q:"Which Bengali writer, whose novel Hajar Churashir Maa was made into a film, spent decades writing about tribal communities and won the Jnanpith in 1996?", a:"Mahasweta Devi", e:"She also won the Ramon Magsaysay Award in 1997." }
+          {q:"At Headingley in 2025, who became the first Indian wicketkeeper to score a century in both innings of a Test?", a:"Rishabh Pant", e:"Only Andy Flower had done it before among wicketkeepers."},
+          {q:"Which Indian holds the record for the most wickets in women's one-day internationals?", a:"Jhulan Goswami", e:"The Bengal fast bowler retired in 2022 with 255 wickets."},
+          {q:"Who made 269 at Edgbaston in 2025, the highest Test score by an Indian captain?", a:"Shubman Gill", e:"It passed Virat Kohli's 254 not out."},
+          {q:"Who captained India to its first Test series wins in both West Indies and England, in 1971?", a:"Ajit Wadekar", e:"Sunil Gavaskar made a sensational debut series in the Caribbean."},
+          {q:"Which leg-spinner took 16 wickets on Test debut against West Indies in 1988?", a:"Narendra Hirwani", e:"The match figures at Chennai were 16 for 136."}
         ],
         [
-          { q:"Which Sikh shrine in Amritsar, gilded in gold, stands in the middle of a sacred pool?", a:"The Golden Temple (Harmandir Sahib)", e:"Its langar serves free meals to tens of thousands of people every day." },
-          { q:"Which Gujarat forest is the only place in the wild where Asiatic lions live?", a:"Gir (Gir Forest)", e:"The lion population there has grown steadily since the 1970s." },
-          { q:"Which 182-metre monument to Sardar Patel, on the Narmada in Gujarat, was the tallest of its kind in the world when it opened in 2018?", a:"The Statue of Unity", e:"It is about twice the height of the Statue of Liberty." },
-          { q:"Which Meghalaya village is often cited as receiving the highest average yearly rainfall on Earth?", a:"Mawsynram", e:"Nearby Cherrapunji held the title before it." },
-          { q:"Which Maharashtra lake sits in a crater formed by a meteorite impact in basalt rock, and has water that is both salty and alkaline?", a:"Lonar (Lonar Lake)", e:"It is one of very few known impact craters formed in basalt." }
+          {q:"X received an honorary Oscar from a hospital bed in 1992, designed typefaces and created the detective Feluda. Who is X?", a:"Satyajit Ray", e:"Ray's first film was Pather Panchali."},
+          {q:"X was born in the shadow of the Himalayas, worked as a porter and stood on the highest point on Earth in 1953. Who is X?", a:"Tenzing Norgay", e:"Norgay reached the summit with Edmund Hillary."},
+          {q:"X is a red syrup created in Old Delhi in 1906 by a practitioner of Unani medicine to fight the summer heat. What is X?", a:"Rooh Afza", e:"Hamdard still makes it."},
+          {q:"X was founded in Bangalore in 1940 by the industrialist Walchand Hirachand and now builds fighter jets. What is X?", a:"HAL (Hindustan Aeronautics Limited)", e:"The government took control during the Second World War."},
+          {q:"X was a government lab chemist in Gujarat who sold home-made detergent door to door by bicycle. Who is X?", a:"Karsanbhai Patel", e:"The brand, Nirma, was named after Patel's daughter."}
         ],
         [
-          { q:"Which island off the Andhra Pradesh coast hosts India's main spaceport, named after a former ISRO chairman?", a:"Sriharikota", e:"The Satish Dhawan Space Centre launched Chandrayaan-3." },
-          { q:"What is the name of India's first dedicated solar mission, launched in 2023 to a point 1.5 million km from Earth?", a:"Aditya-L1", e:"It watches the Sun from the first Lagrange point, where it is never blocked by the Earth or Moon." },
-          { q:"Which ornithologist, called the 'Birdman of India', wrote The Book of Indian Birds?", a:"Salim Ali", e:"His interest began as a boy, when he shot a sparrow with an odd yellow throat." },
-          { q:"Which DRDO scientist, called the 'Missile Woman of India', led the Agni-IV missile project?", a:"Tessy Thomas", e:"She was the first woman to head an Indian missile project." },
-          { q:"Which astrophysicist's ionization equation, published in 1920, helped explain the spectra of stars?", a:"Meghnad Saha", e:"He also planned the Damodar Valley project and founded an institute of nuclear physics in Kolkata." }
+          {q:"Which 12-digit identity programme is among the largest biometric databases in the world?", a:"Aadhaar", e:"The first number was issued in 2010 in Nandurbar district, Maharashtra."},
+          {q:"Which online marketplace started in a Bengaluru flat in 2007, selling only books?", a:"Flipkart", e:"Walmart bought a controlling stake in 2018."},
+          {q:"Which founder of HCL is also known for one of India's largest education philanthropies?", a:"Shiv Nadar", e:"HCL began in 1976, in a Delhi barsati."},
+          {q:"Which software company, led for years by Sridhar Vembu, runs offices from villages in Tamil Nadu?", a:"Zoho", e:"It grew without venture capital funding."},
+          {q:"Which Pune-born engineer is often called the \"father of the Pentium\"?", a:"Vinod Dham", e:"Dham also co-developed one of Intel's first flash memory technologies."}
         ]
       ]
     }
@@ -802,14 +845,14 @@
 
   function defaultTeams(){
     return [
-      { name:'Team 1', score:0, players:["Samarth","Tanu","Sherl"] },
-      { name:'Team 2', score:0, players:["Kittu","Atul","Shijan"] },
-      { name:'Team 3', score:0, players:["Robin","Ananya","Amol"] }
+      { name:'Team 1', score:0, players:[] },
+      { name:'Team 2', score:0, players:[] }
     ];
   }
 
   function defaultState(){
     return {
+      started: false,
       roundIndex: 0,
       currentTurn: 0,
       title: ROUNDS[0].title,
@@ -1052,7 +1095,7 @@
         nextRoundBtn.hidden = false;
         nextRoundBtn.textContent = 'Start ' + ROUNDS[state.roundIndex+1].title + ' →';
       } else {
-        roundBannerMsg.textContent = 'Round complete - that’s the last board ready. Ask for more questions to keep playing.';
+        roundBannerMsg.textContent = 'Game over - that was the final round. The scores above are final.';
         nextRoundBtn.hidden = true;
       }
     } else {
@@ -1308,104 +1351,214 @@
     modalBody.appendChild(actions);
   }
 
-  function randomizeTeams(count, playersRaw){
-    var players = playersRaw.split(/[,\n]/).map(function(s){ return s.trim(); }).filter(Boolean);
-    var shuffled = shuffle(players);
-    var teams = [];
-    for(var i = 0; i < count; i++){
-      teams.push({ name: 'Team ' + (i+1), score: 0, players: [] });
+  var stageEl = document.querySelector('.stage');
+  var setupDraft = [];
+
+  // the board stays locked until teams are added and the rules accepted
+  function syncLock(){ stageEl.inert = !state.started; }
+
+  function el(tag, className, text){
+    var node = document.createElement(tag);
+    if(className) node.className = className;
+    if(text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function button(text, className, onClick){
+    var b = el('button', className, text);
+    b.type = 'button';
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  function startModal(kickerText, headingText){
+    modalBody.className = 'modal';
+    modalBody.innerHTML = '';
+    modalBody.scrollTop = 0;
+    modalBody.appendChild(el('p', 'modal-kicker', kickerText));
+    var heading = el('p', 'modal-points', headingText);
+    heading.id = 'modalPoints';
+    modalBody.appendChild(heading);
+  }
+
+  function parseMembers(raw){
+    return raw.split(/[,\n]/).map(function(s){ return s.trim(); }).filter(Boolean);
+  }
+
+  function draftName(d, i){ return d.name.trim() || ('Team ' + (i+1)); }
+
+  function draftError(){
+    var seen = {};
+    for(var i = 0; i < setupDraft.length; i++){
+      if(!parseMembers(setupDraft[i].members).length) return 'Add at least one member to every team.';
+      var key = draftName(setupDraft[i], i).toLowerCase();
+      if(seen[key]) return 'Give each team a different name.';
+      seen[key] = true;
     }
-    shuffled.forEach(function(p, i){ teams[i % count].players.push(p); });
-    return teams;
+    return '';
   }
 
   function openTeamSetup(){
-    renderTeamSetupModal();
+    setupDraft = state.teams.map(function(t, i){
+      return {
+        name: state.started ? t.name : '',
+        members: (t.players || []).join(', '),
+        from: state.started ? i : null
+      };
+    });
+    renderTeamSetup('');
     overlay.hidden = false;
+    var first = modalBody.querySelector('input');
+    if(first) first.focus();
   }
 
-  function renderTeamSetupModal(){
-    modalBody.className = 'modal';
-    modalBody.innerHTML = '';
+  function renderTeamSetup(error){
+    startModal(state.started ? 'Teams' : 'Step 1 of 2', state.started ? 'Edit teams' : 'Add your teams');
+    modalBody.appendChild(el('p', 'empty-hint', 'Add 2 to 6 teams and list who is in each, separated by commas.'));
 
-    var kicker = document.createElement('p');
-    kicker.className = 'modal-kicker';
-    kicker.textContent = 'New game';
-    modalBody.appendChild(kicker);
+    setupDraft.forEach(function(d, i){
+      var row = el('div', 'team-row');
+      row.style.setProperty('--row-color', 'var(--team-' + teamLetter(i) + ')');
 
-    var heading = document.createElement('p');
-    heading.className = 'modal-points';
-    heading.textContent = 'Setup teams';
-    modalBody.appendChild(heading);
+      var head = el('div', 'team-row-head');
+      var name = el('input');
+      name.type = 'text';
+      name.maxLength = 30;
+      name.value = d.name;
+      name.placeholder = 'Team ' + (i+1) + ' name';
+      name.setAttribute('aria-label', 'Team ' + (i+1) + ' name');
+      name.addEventListener('input', function(){ d.name = name.value; });
+      head.appendChild(name);
+      if(setupDraft.length > MIN_TEAMS){
+        head.appendChild(button('Remove', 'ghost', function(){
+          setupDraft.splice(i, 1);
+          renderTeamSetup('');
+        }));
+      }
+      row.appendChild(head);
 
-    var countLabel = document.createElement('label');
-    countLabel.className = 'field-label';
-    countLabel.textContent = 'Number of teams';
-    modalBody.appendChild(countLabel);
+      var members = el('textarea');
+      members.value = d.members;
+      members.placeholder = 'Member names, separated by commas';
+      members.setAttribute('aria-label', 'Team ' + (i+1) + ' members');
+      members.addEventListener('input', function(){ d.members = members.value; });
+      row.appendChild(members);
 
-    var countInput = document.createElement('input');
-    countInput.type = 'number';
-    countInput.min = '2';
-    countInput.max = '6';
-    countInput.value = state.teams.length || 3;
-    modalBody.appendChild(countInput);
-
-    var playersLabel = document.createElement('label');
-    playersLabel.className = 'field-label';
-    playersLabel.textContent = 'Players';
-    modalBody.appendChild(playersLabel);
-
-    var existingPlayers = [];
-    state.teams.forEach(function(t){ if(t.players) existingPlayers = existingPlayers.concat(t.players); });
-    var playersInput = document.createElement('textarea');
-    playersInput.value = existingPlayers.length ? existingPlayers.join(', ') : DEFAULT_PLAYERS.join(', ');
-    playersInput.placeholder = 'One per line, or comma-separated…';
-    modalBody.appendChild(playersInput);
-
-    var hint = document.createElement('p');
-    hint.className = 'empty-hint';
-    hint.textContent = 'Randomize deals players evenly across the teams. Reopen this anytime to reshuffle.';
-    modalBody.appendChild(hint);
-
-    var actions = document.createElement('div');
-    actions.className = 'modal-actions';
-
-    var randomizeBtn = document.createElement('button');
-    randomizeBtn.type = 'button';
-    randomizeBtn.textContent = 'Randomize teams';
-    randomizeBtn.addEventListener('click', function(){
-      var count = Math.max(2, Math.min(6, parseInt(countInput.value, 10) || 3));
-      state.teams = randomizeTeams(count, playersInput.value);
-      state.currentTurn = 0;
-      save();
-      closeModal();
-      renderScoreboard();
-      renderBoard();
+      modalBody.appendChild(row);
     });
-    actions.appendChild(randomizeBtn);
 
-    var spacer = document.createElement('span');
-    spacer.className = 'spacer';
-    actions.appendChild(spacer);
+    var tools = el('div', 'setup-tools');
+    var addBtn = button('+ Add team', 'ghost', function(){
+      setupDraft.push({ name:'', members:'', from:null });
+      renderTeamSetup('');
+    });
+    addBtn.disabled = setupDraft.length >= MAX_TEAMS;
+    tools.appendChild(addBtn);
+    tools.appendChild(button('🎲 Shuffle members', 'ghost', function(){
+      var pool = [];
+      setupDraft.forEach(function(d){ pool = pool.concat(parseMembers(d.members)); });
+      if(pool.length < setupDraft.length){
+        renderTeamSetup('Add at least ' + setupDraft.length + ' names before shuffling.');
+        return;
+      }
+      var dealt = setupDraft.map(function(){ return []; });
+      shuffle(pool).forEach(function(p, i){ dealt[i % dealt.length].push(p); });
+      setupDraft.forEach(function(d, i){ d.members = dealt[i].join(', '); });
+      renderTeamSetup('');
+    }));
+    modalBody.appendChild(tools);
 
-    var cancelBtn = document.createElement('button');
-    cancelBtn.type = 'button';
-    cancelBtn.className = 'ghost';
-    cancelBtn.textContent = 'Cancel';
-    cancelBtn.addEventListener('click', closeModal);
-    actions.appendChild(cancelBtn);
+    if(error){
+      var errorEl = el('p', 'setup-error', error);
+      errorEl.setAttribute('role', 'alert');
+      modalBody.appendChild(errorEl);
+    }
 
+    var actions = el('div', 'modal-actions');
+    actions.appendChild(button(state.started ? 'Save teams' : 'Next: rules', '', function(){
+      var problem = draftError();
+      if(problem){
+        renderTeamSetup(problem);
+        modalBody.scrollTop = modalBody.scrollHeight;
+        return;
+      }
+      if(state.started) saveTeams(); else renderRules(true);
+    }));
+    if(state.started){
+      actions.appendChild(el('span', 'spacer'));
+      actions.appendChild(button('Cancel', 'ghost', closeModal));
+    }
+    modalBody.appendChild(actions);
+  }
+
+  // keeps scores and tile awards attached to the right team when teams change
+  function saveTeams(){
+    var newIndex = {};
+    var teams = setupDraft.map(function(d, i){
+      if(d.from !== null) newIndex[d.from] = i;
+      return {
+        name: draftName(d, i),
+        score: d.from !== null ? state.teams[d.from].score : 0,
+        players: parseMembers(d.members)
+      };
+    });
+    Object.keys(state.cells).forEach(function(k){
+      var cell = state.cells[k];
+      if(!cell.awards) return;
+      cell.awards = cell.awards
+        .filter(function(a){ return newIndex[a.team] !== undefined; })
+        .map(function(a){ return { team: newIndex[a.team], delta: a.delta }; });
+    });
+    state.currentTurn = newIndex[state.currentTurn] !== undefined ? newIndex[state.currentTurn] : 0;
+    state.teams = teams;
+    state.started = true;
+    save();
+    syncLock();
+    closeModal();
+    renderScoreboard();
+    renderBoard();
+  }
+
+  function renderRules(beforeStart){
+    startModal(beforeStart ? 'Step 2 of 2' : 'How to play', 'Rules');
+
+    var list = el('ol', 'rules-list');
+    RULES.forEach(function(rule){ list.appendChild(el('li', '', rule)); });
+    modalBody.appendChild(list);
+
+    var actions = el('div', 'modal-actions');
+    if(beforeStart){
+      var accept = el('label', 'accept-row');
+      var box = el('input');
+      box.type = 'checkbox';
+      accept.appendChild(box);
+      accept.appendChild(el('span', '', 'All teams have read and accept these rules'));
+      modalBody.appendChild(accept);
+
+      var startBtn = button('Start game', '', saveTeams);
+      startBtn.disabled = true;
+      box.addEventListener('change', function(){ startBtn.disabled = !box.checked; });
+      actions.appendChild(startBtn);
+      actions.appendChild(el('span', 'spacer'));
+      actions.appendChild(button('Back', 'ghost', function(){ renderTeamSetup(''); }));
+    } else {
+      actions.appendChild(button('Close', 'ghost', closeModal));
+    }
     modalBody.appendChild(actions);
   }
 
   overlay.addEventListener('click', function(e){
-    if(e.target === overlay) closeModal();
+    if(e.target === overlay && state.started) closeModal();
   });
   document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && !overlay.hidden) closeModal();
+    if(e.key === 'Escape' && !overlay.hidden && state.started) closeModal();
   });
 
   document.getElementById('setupTeamsBtn').addEventListener('click', openTeamSetup);
+  document.getElementById('rulesBtn').addEventListener('click', function(){
+    renderRules(false);
+    overlay.hidden = false;
+  });
 
   document.getElementById('addTopicBtn').addEventListener('click', function(){
     if(state.topics.length >= MAX_TOPICS) return;
@@ -1436,7 +1589,7 @@
 
     var msg = document.createElement('p');
     msg.className = 'qa-text';
-    msg.textContent = 'This clears all topics, questions, answers and scores, and cannot be undone.';
+    msg.textContent = 'This starts a new game. Teams, scores and progress are cleared and cannot be recovered.';
     modalBody.appendChild(msg);
 
     var actions = document.createElement('div');
@@ -1453,6 +1606,7 @@
       closeModal();
       renderBoard();
       renderScoreboard();
+      syncLock();
       openTeamSetup();
     });
     actions.appendChild(confirmBtn);
@@ -1474,5 +1628,7 @@
 
   renderBoard();
   renderScoreboard();
+  syncLock();
+  if(!state.started) openTeamSetup();
 })();
 </script>

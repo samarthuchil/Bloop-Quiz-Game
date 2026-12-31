@@ -8,12 +8,10 @@ const vm = require('vm');
 const root = path.join(__dirname, '..');
 const htmlPath = path.join(root, 'index.html');
 const historyPath = path.join(__dirname, 'history.json');
-const HISTORY_DAYS = 14;
+const HISTORY_BOARDS = 5;
 const EXPECTED_TOPICS = {
-  'Indian History': 2, 'Bollywood Trivia': 2, 'Guess the Brand': 2, 'Guess the Movie': 2,
-  'Indian Sports': 2, 'Hindi Music': 2, 'Indian Culture & Food': 2, 'Who is X': 2,
-  'Indian Mythology': 2, 'Women of India': 2, 'Indian Geography & Monuments': 2,
-  'Indian Science & Space': 2, 'Origins of English Words': 1
+  'Guess the Actor': 3, 'Guess the Movie': 3, 'Cricket Records': 3, 'Who is X': 3, 'Tech Trivia': 3,
+  'Guess the Singer': 2, 'Sports Trivia': 2, 'Origins of English Words': 2, 'Trade Trivia': 2, 'Cars & Racing': 2
 };
 
 const STOPWORDS = new Set(['with', 'from', 'that', 'this', 'into', 'over', 'their', 'there']);
@@ -71,7 +69,7 @@ let history = {};
 if (fs.existsSync(historyPath)) history = JSON.parse(fs.readFileSync(historyPath, 'utf8'));
 const recent = new Set();
 Object.keys(history).filter((d) => d !== today).forEach((d) => history[d].forEach((a) => recent.add(a.toLowerCase().trim())));
-answers.forEach((a) => { if (recent.has(a.toLowerCase().trim())) fail('answer used in the last ' + HISTORY_DAYS + ' days: ' + a); });
+answers.forEach((a) => { if (recent.has(a.toLowerCase().trim())) fail('answer used on one of the last ' + HISTORY_BOARDS + ' boards: ' + a); });
 
 if (errors.length) {
   console.error('FAIL (' + errors.length + ' problems):');
@@ -83,9 +81,9 @@ console.log('OK: ' + answers.length + ' questions, no duplicates, no leaks, sche
 
 if (process.argv.includes('--record')) {
   history[today] = answers;
-  const days = Object.keys(history).sort().slice(-HISTORY_DAYS);
+  const days = Object.keys(history).sort().slice(-HISTORY_BOARDS);
   const trimmed = {};
   days.forEach((d) => { trimmed[d] = history[d]; });
   fs.writeFileSync(historyPath, JSON.stringify(trimmed, null, 1) + '\n');
-  console.log('Recorded today (' + today + ') in history.json (' + days.length + ' days kept).');
+  console.log('Recorded today (' + today + ') in history.json (' + days.length + ' boards kept).');
 }
